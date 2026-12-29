@@ -12,11 +12,11 @@ What is the smallest square matrix of phases whose two-dimensional kernel carrie
 
 There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 
-$$
+```math
 |C_{ij}(q)|=1,\qquad
-\operatorname{rank}_{\mathbb C} C(q)=4,\qquad
+\mathrm{rank}_{\mathbb C} C(q)=4,\qquad
 \inf_{q\in S^4} \sigma_4(C(q))>0.
-$$
+```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The lower-bound argument excludes every square size $N\leq 5$ with unit-modulus entries and rank $N-2$.
 

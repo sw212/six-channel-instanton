@@ -1,0 +1,7 @@
+Exact arithmetic: Q[zeta]/(1+zeta+zeta^2+zeta^3+zeta^4)
+C*C e_0 = 6 e_0; eigenvalues of CC*: 10 10 10 6 0 0
+Independent eigenvectors: 6; rank: 4
+Squared positive-spectrum condition number: 5/3
+Relative operator deviation: 1/3
+Squared Frobenius deviation: 12
+All three pointwise bounds attained. No global optimality test.

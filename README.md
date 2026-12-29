@@ -1,8 +1,8 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research draft v0.1.1 · 29 December 2026**
+**Stefan Welsh · Research draft v0.1.2 · 29 December 2026**
 
-[Read the paper](paper/Six-Channel-Instanton-v0.1.1.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.1.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
+[Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
 What is the smallest square matrix of phases whose two-dimensional kernel carries the charge-one SU(2) anti-self-dual instanton on the four-sphere?
 
@@ -19,6 +19,16 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.2: a lower bound on worst-point conditioning
+
+For any continuous unit-modulus matrix field in the preceding class, put $r=N-2$ and omit the two kernel directions when forming the condition number. Somewhere on the sphere,
+
+```math
+\frac{\sigma_1(C)}{\sigma_r(C)} \geq \sqrt{\frac{N-1}{N-3}}.
+```
+
+For six columns this is $\sqrt{5/3}$. A projected coordinate section of the kernel must vanish somewhere; there the corresponding bright coordinate has Rayleigh quotient $M$. The other bright eigenvalues must account for the remaining trace. Part III gives the resulting operator and Frobenius norm bounds and a six-by-six Fourier example attaining all three pointwise. Whether a **global charge-one family** attains the bound remains open. [Exact arithmetic check](verification/conditioning.py) · [Reference output](verification/conditioning.log).
 
 ## Revision v0.1.1
 
@@ -41,7 +51,7 @@ The key step replaces each of these points with three simple coordinate zeros of
 | Is the induced connection correct? | Part II, §8 and Part III |
 | Is six minimal without any connection hypothesis, and why must the rows be non-tight? | Part III |
 
-The construction allows choices of small parameters and smooth cutoffs. The positive singular-value bound depends on those choices. There is no single numerical conditioning estimate or pointwise matrix evaluator in this release.
+The construction allows choices of small parameters and smooth cutoffs. The positive singular-value bound depends on those choices. The universal bound above does not give the actual condition number of the constructed family. No pointwise evaluator of the full smooth family is supplied.
 
 ## Reproduce the finite checks
 
@@ -49,6 +59,7 @@ From the repository root on Linux, with Python 3.12, a C++17 compiler and the de
 
 ```bash
 bash verification/check.sh
+python3 verification/conditioning.py
 ```
 
 The reference run covers 18 charts, with 1,781,316 box visits and 890,667 accepted leaves. The code also checks six coordinate mass inequalities, three singularity transports and two algebraic fold seeds. [Reference output](verification/verification.log) is included. The global smoothness, rank and connection arguments require separate mathematical review.
@@ -61,4 +72,4 @@ To report a gap, please identify the version, section and equation or code line,
 
 ## Citation
 
-Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.1, 29 December 2026. For the new topological argument, cite the immutable [v0.1.1 release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).
+Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.2, 29 December 2026. For the conditioning bound cite [v0.1.2](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.2); the topological minimality proof first appeared in [v0.1.1](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).

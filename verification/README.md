@@ -10,9 +10,10 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r verification/requirements.txt
 bash verification/check.sh
+python3 verification/conditioning.py
 ```
 
-The last command needs no network access. It builds the C++ program in a temporary directory, checks the chart and visit totals, then runs the three Python checks. A successful run exits with status zero after printing both seed checks. The C++ summary appears **before** the Python checks. The summary alone is insufficient to establish a successful replay.
+Both checks run offline. The shell script builds the C++ program in a temporary directory, checks the chart and visit totals, then runs the three Python checks. A successful run exits with status zero after printing both seed checks. The C++ summary appears **before** the Python checks. The summary alone is insufficient to establish a successful replay.
 
 ## What each program checks
 
@@ -34,18 +35,22 @@ The [reference log](verification.log) contains the output of the complete comman
 
 Each of the 18 binary trees counts visits to internal nodes as well as leaves. The 94 root-box inclusions lie in three enclosures. They do not represent 94 distinct roots.
 
+## Pointwise conditioning example (v0.1.2)
+
+[conditioning.py](conditioning.py) constructs the six-by-six matrix in Part III over the fifth cyclotomic field. It checks the coordinate contact and the full spectrum using six independent exact eigenvectors. The squared condition number is $5/3$, the relative operator deviation is $1/3$, and the squared Frobenius deviation is 12. It uses only the Python standard library. [Reference output](conditioning.log). This is a calculation at one matrix, not an evaluation of the global BPST construction.
+
 ## Scope of verification
 
-The scripts verify the finite calculations conditional on the mathematical reduction and the stated arithmetic assumptions. The reduction, rank estimates, smooth gluing, anti-self-duality, charge and minimality arguments are in the [paper](../paper/Six-Channel-Instanton-v0.1.0.pdf). The code does not perform formal proof checking.
+The scripts verify the finite calculations conditional on the mathematical reduction and the stated arithmetic assumptions. The reduction, rank estimates, smooth gluing, anti-self-duality, charge and minimality arguments are in the [paper](../paper/Six-Channel-Instanton-v0.1.2.pdf). The code does not perform formal proof checking.
 
 ## Rebuild the paper
 
-Use pdfLaTeX with the packages listed in the [source](../paper/Six-Channel-Instanton-v0.1.0.tex). A full TeX Live installation is sufficient. The following commands build into a temporary directory and leave the distributed PDF untouched.
+Use pdfLaTeX with the packages listed in the [source](../paper/Six-Channel-Instanton-v0.1.2.tex). A full TeX Live installation is sufficient. The following commands build into a temporary directory and leave the distributed PDF untouched.
 
 ```bash
 output=$(mktemp -d)
 for pass in 1 2; do
-  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" paper/Six-Channel-Instanton-v0.1.0.tex
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" paper/Six-Channel-Instanton-v0.1.2.tex
 done
 printf 'Rebuilt paper in %s\n' "$output"
 ```

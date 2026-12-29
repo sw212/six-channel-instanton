@@ -1,5 +1,12 @@
 # Revision history
 
+## v0.1.2 — 29 December 2026
+
+- Added a worst-point lower bound on the positive-spectrum condition number for continuous rectangular phase matrices with rank-two kernel and nonzero second Chern class: $\sqrt{(N-1)/(N-3)}$, hence $\sqrt{5/3}$ at six columns.
+- Gave corresponding frame-deviation bounds and a conditional improvement when several coordinate sections vanish together.
+- Exhibited a single six-column phase matrix attaining all three pointwise bounds. The new exact cyclotomic check does not claim sharpness over global charge-one families.
+- Retained the prior existence and minimality proofs and original computational certificates. Independent human review remains pending.
+
 ## v0.1.1 — 29 December 2026
 
 - Strengthened column minimality to continuous rectangular unit-modulus matrices with nonzero kernel second Chern class, independent of any connection or curvature assumption.

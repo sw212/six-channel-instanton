@@ -1,8 +1,8 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research draft v0.1.1 (unreleased revision) · 29 December 2026**
+**Stefan Welsh · Research draft v0.1.1 · 29 December 2026**
 
-[Read the paper](paper/Six-Channel-Instanton-v0.1.1-draft.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.1-draft.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
+[Read the paper](paper/Six-Channel-Instanton-v0.1.1.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.1.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
 What is the smallest square matrix of phases whose two-dimensional kernel carries the charge-one SU(2) anti-self-dual instanton on the four-sphere?
 
@@ -20,11 +20,11 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
 
-## Revision (unreleased)
+## Revision v0.1.1
 
 Part III strengthens the original minimality argument using a purely topological Euler-class obstruction. It also proves that tight phase rows are impossible at any size when the kernel has nonzero second Chern class, and clarifies the moving horizontal isometry $V=DFU$ that preserves the actual BPST connection. The existence construction and all original verification code are unchanged. The stronger lower-bound argument was supplied by Stefan Welsh for review in a subsequent discussion.
 
-The original [immutable v0.1.0 release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.0) remains intact. The revised manuscript on this branch is a development draft, not a new release. See [revision history](CHANGELOG.md).
+The original [immutable v0.1.0 release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.0) remains intact. The revised manuscript accompanies the [v0.1.1 release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). See [revision history](CHANGELOG.md).
 
 ## What to check
 
@@ -61,4 +61,4 @@ To report a gap, please identify the version, section and equation or code line,
 
 ## Citation
 
-Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.1 (unreleased revision), 29 December 2026. For the new topological argument, cite this revision by its commit. For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).
+Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.1, 29 December 2026. For the new topological argument, cite the immutable [v0.1.1 release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).

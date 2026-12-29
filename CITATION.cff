@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
 message: "Please cite the versioned research draft when referring to the proposed result or its verification code."
 title: "Six channels realize the charge-one instanton"
-version: "0.1.1-draft"
+version: "0.1.1"
 authors:
   - family-names: "Welsh"
     given-names: "Stefan"
@@ -13,6 +13,6 @@ preferred-citation:
     - family-names: "Welsh"
       given-names: "Stefan"
   year: 2026
-  version: "0.1.1-draft"
-  notes: "Unreleased revision dated 29 December 2026, adding the continuous rectangular lower bound and non-tightness result. Proposed computer-assisted proof awaiting independent review. Cite the revision commit; immutable prior release is v0.1.0."
-  url: "https://github.com/sw212/six-channel-instanton/tree/master"
+  version: "0.1.1"
+  notes: "Research draft revision dated 29 December 2026, adding the continuous rectangular lower bound and non-tightness result. Proposed computer-assisted proof awaiting independent review. The immutable prior release is v0.1.0."
+  url: "https://github.com/sw212/six-channel-instanton/tree/v0.1.1"

@@ -1,0 +1,57 @@
+# Six channels realize the charge-one instanton
+
+**Stefan Welsh · Research draft v0.1.0 · 29 December 2026**
+
+[Read the paper](paper/Six-Channel-Instanton-v0.1.0.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.0.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
+
+What is the smallest square matrix of phases whose two-dimensional kernel carries the charge-one SU(2) anti-self-dual instanton on the four-sphere?
+
+**The proposed answer is six.** This draft presents a computer-assisted existence proof and a lower bound. Independent human review is pending. Corrections and attempts to falsify the argument are welcome.
+
+## The precise claim
+
+There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
+
+$$
+|C_{ij}(q)|=1,\qquad
+\operatorname{rank}_{\mathbb C} C(q)=4,\qquad
+\inf_{q\in S^4} \sigma_4(C(q))>0.
+$$
+
+For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The lower-bound argument excludes every square size $N\leq 5$ with unit-modulus entries and rank $N-2$.
+
+## What to check
+
+The calculation starts with two Fourier vectors and four nearby phase rows. A moving isometry preserves the Hopf connection. After local modifications, six points remain where the exterior construction loses rank.
+
+The key step replaces each of these points with three simple coordinate zeros of indices $+1,-1,+1$. Two labelled rows can change their relative branch while satisfying the same scalar control equation. The rank estimate must hold even where these rows agree.
+
+| Question | Where to look |
+| --- | --- |
+| Do the parameter regions cover every exterior case? | Part I, §§1–3 and the interval checks |
+| Can the saddle changes preserve the original labels? | Part I, §4 |
+| Does rank persist through coincident phase samples and branch changes? | Part II, §§4–6 |
+| Do all six local changes give one smooth horizontal embedding? | Part II, §7 |
+| Is the induced connection correct, and why is six minimal? | Part II, §8 |
+
+The construction allows choices of small parameters and smooth cutoffs. The positive singular-value bound depends on those choices. There is no single numerical conditioning estimate or pointwise matrix evaluator in this release.
+
+## Reproduce the finite checks
+
+From the repository root on Linux, with Python 3.12, a C++17 compiler and the dependencies in the [verification instructions](verification/README.md), run
+
+```bash
+bash verification/check.sh
+```
+
+The reference run covers 18 charts, with 1,781,316 box visits and 890,667 accepted leaves. The code also checks six coordinate mass inequalities, three singularity transports and two algebraic fold seeds. [Reference output](verification/verification.log) is included. The global smoothness, rank and connection arguments require separate mathematical review.
+
+## Contributions and status
+
+Stefan Welsh specified the question, directed the investigation and set the verification criteria. OpenAI ChatGPT and Codex agents developed the proposed construction and arguments, wrote and ran the verification code, and drafted the manuscript. The internal checks included separate AI-agent reviews. This draft has not undergone independent human peer review.
+
+To report a gap, please identify the version, section and equation or code line, and include a counterexample or reproduction steps if available.
+
+## Citation
+
+Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.0, 29 December 2026. [Versioned source and verification files](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).

@@ -1,0 +1,18 @@
+cff-version: "1.2.0"
+message: "Please cite the versioned research draft when referring to the proposed result or its verification code."
+title: "Six channels realize the charge-one instanton"
+version: "0.1.0"
+authors:
+  - family-names: "Welsh"
+    given-names: "Stefan"
+repository-code: "https://github.com/sw212/six-channel-instanton"
+preferred-citation:
+  type: generic
+  title: "Six channels realize the charge-one instanton"
+  authors:
+    - family-names: "Welsh"
+      given-names: "Stefan"
+  year: 2026
+  version: "0.1.0"
+  notes: "Research draft dated 29 December 2026. Proposed computer-assisted proof awaiting independent review. The manuscript describes human and AI contributions."
+  url: "https://github.com/sw212/six-channel-instanton/tree/v0.1.0"

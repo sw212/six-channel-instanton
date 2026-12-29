@@ -1,0 +1,53 @@
+# Reproducing the finite checks
+
+Run these commands from the **repository root**. The reference environment was Linux x86-64, GCC 14.2.0, Python 3.12.16, NumPy 2.3.5, mpmath 1.3.0 and SymPy 1.14.0. Use Bash, awk, GNU core utilities and g++ with C++17 support. The numerical tests assume IEEE binary64 with the default round-to-nearest mode. Leave assertions enabled and avoid fast-math.
+
+## Run
+
+```bash
+sha256sum --check SHA256SUMS
+python3.12 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r verification/requirements.txt
+bash verification/check.sh
+```
+
+The last command needs no network access. It builds the C++ program in a temporary directory, checks the chart and visit totals, then runs the three Python checks. A successful run exits with status zero after printing both seed checks. The C++ summary appears **before** the Python checks. The summary alone is insufficient to establish a successful replay.
+
+## What each program checks
+
+| Source | Calculation | Manuscript |
+| --- | --- | --- |
+| [cover.cpp](cover.cpp) | Covers both anchor orders in all three normal charts in each of three parameter regions. Asserts exact dyadic subdivision. | Part I, §§1 and 5 |
+| [coordcheck.py](coordcheck.py) | Tests the signs of the Bernstein coefficients of six coordinate mass inequalities using exact arithmetic. | Part I, §1 |
+| [verify_transports.py](verify_transports.py) | Uses interval bounds for the three roots, transport Jacobians, Hessian changes and mass windows. Numerical preconditioners are checked in interval arithmetic. | Part I, §2 |
+| [cap_seeds.py](cap_seeds.py) | Checks both retained fold seeds in exact algebraic arithmetic. | Part II, §2 |
+
+The [reference log](verification.log) contains the output of the complete command. Each C++ pass line gives the chart number, status, total visits, mass exclusions, curvature exclusions, saddle acceptances and root-box inclusions. The audit line gives maximum depth and minimum subdivision radius. Some final printed decimals can vary by platform.
+
+| Region | Visits | Accepted leaves |
+| --- | ---: | ---: |
+| Lower plateau | 221,606 | 110,806 |
+| Transition | 1,327,080 | 663,543 |
+| Upper plateau | 232,630 | 116,318 |
+| Total | 1,781,316 | 890,667 |
+
+Each of the 18 binary trees counts visits to internal nodes as well as leaves. The 94 root-box inclusions lie in three enclosures. They do not represent 94 distinct roots.
+
+## Scope of verification
+
+The scripts verify the finite calculations conditional on the mathematical reduction and the stated arithmetic assumptions. The reduction, rank estimates, smooth gluing, anti-self-duality, charge and minimality arguments are in the [paper](../paper/Six-Channel-Instanton-v0.1.0.pdf). The code does not perform formal proof checking.
+
+## Rebuild the paper
+
+Use pdfLaTeX with the packages listed in the [source](../paper/Six-Channel-Instanton-v0.1.0.tex). A full TeX Live installation is sufficient. The following commands build into a temporary directory and leave the distributed PDF untouched.
+
+```bash
+output=$(mktemp -d)
+for pass in 1 2; do
+  pdflatex -halt-on-error -interaction=nonstopmode -output-directory="$output" paper/Six-Channel-Instanton-v0.1.0.tex
+done
+printf 'Rebuilt paper in %s\n' "$output"
+```
+
+Headers, footers, references and bookmarks are included in the TeX source. Timestamps, PDF identifiers and TeX versions can change the binary output. The checksums refer to the distributed files.

@@ -1,0 +1,1703 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,longtable,array,xcolor,sectsty}
+\usepackage[bookmarksopen=true,hidelinks]{hyperref}
+\hypersetup{pdftitle={Six channels realize the charge-one instanton},
+  pdfauthor={Stefan Welsh},pdfsubject={Proposed computer-assisted proof, research draft v0.1.1-draft},
+  pdfkeywords={BPST, instanton, unit-modulus matrices, projected connections, phase constraints}}
+\definecolor{ink}{HTML}{123D4B}
+\definecolor{accent}{HTML}{0C726F}
+\sectionfont{\sffamily\large\bfseries\color{ink}}
+\subsectionfont{\sffamily\normalsize\bfseries\color{accent}}
+\subsubsectionfont{\sffamily\normalsize\bfseries\color{ink}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{13pt}
+\setlength{\footskip}{29pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}INSTANTONS\quad /\quad SIX CHANNELS}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}RESEARCH DRAFT\quad /\quad v0.1.1-draft}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Stefan Welsh\qquad /\qquad 29 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\definecolor{muted}{HTML}{A5C3C0}
+\let\oldheadrule\headrule
+\let\oldfootrule\footrule
+\renewcommand{\headrule}{{\color{muted}\oldheadrule}}
+\renewcommand{\footrule}{{\color{muted}\oldfootrule}}
+\setcounter{secnumdepth}{-1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{2pt}}
+\raggedbottom
+\tolerance=1500
+\emergencystretch=2.5em
+\widowpenalty=9000
+\clubpenalty=9000
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink} Six channels realize the\\charge-one instanton\par}
+\vspace{2pt}
+{\sffamily\large\color{accent} A proposed computer-assisted proof of minimality\par}
+\vspace{8pt}
+{\sffamily\bfseries Stefan Welsh}\quad
+{\sffamily\small Problem formulation and research direction}\par
+{\sffamily\small Draft of 29 December 2026\quad /\quad Awaiting independent mathematical review}\par
+
+\section{The question}
+
+The charge-one BPST instanton on the four-sphere can be represented by
+orthogonal projection onto a quaternionic Hopf line. Suppose instead
+that the two-dimensional complex kernel of a square matrix must carry
+this connection, and that every matrix entry has the same fixed
+modulus. How small can the matrix be?
+
+\textbf{Proposed theorem.} The smallest size is six. There is a smooth
+map \(C:S^4\to M_6(\mathbb C)\) with
+\[
+ |C_{ij}(q)|=1,\qquad \operatorname{rank}_{\mathbb C} C(q)=4,\qquad
+ \inf_{q\in S^4}\sigma_4(C(q))>0.
+\]
+Writing \(K=\ker C\), the induced connection \(P_K d\) is the
+charge-one anti-self-dual \(\mathrm{SU}(2)\) connection. The stronger lower bound in Part III excludes every
+continuous rectangular \(M\times N\) unit-modulus matrix with
+\(N\leq 5\), rank \(N-2\), and nonzero second Chern class of its
+kernel, irrespective of the connection. In addition \(M\geq N\)
+is necessary for any such kernel, even without the phase constraint.
+Thus the proposed construction is minimal in both dimensions.
+
+\section{How the construction works}
+
+\textbf{The exterior.} Two Fourier vectors supply persistent phase
+rows. Four more rows follow curves through them. Interval calculations
+locate the failures of this construction and control a change of
+orientation. Local modifications remove the resulting saddles, leaving
+six points where a coordinate vector belongs to the orthogonal
+complement of the kernel.
+
+\textbf{The six local repairs.} Near each point the coordinate
+condition is arranged to hold at three simple zeros with indices
+\(+1,-1,+1\). Two labelled rows use different signs in the same
+scalar equation. The signs can switch smoothly on a region where the
+signed variable vanishes. A separate rank estimate covers this entire
+region, even where the two rows agree.
+
+\textbf{The connection.} All six rows share one moving embedding.
+Its horizontal derivative preserves the projected Hopf connection.
+Part II, §8 gives the matrix, the curvature calculation, a
+construction-dependent lower bound and the original differential
+exclusion of smaller sizes. Part III gives the stronger topological
+minimality result and the obstruction to tight phase rows.
+
+\section{Contributions and review status}
+
+Stefan Welsh specified the question, directed the investigation and
+set the verification criteria. OpenAI ChatGPT and Codex agents developed
+the proposed construction and arguments, wrote the verification code,
+ran the checks and drafted this manuscript. The internal reviews were
+also performed by AI agents. The stronger topological argument in
+Part III was supplied by Stefan Welsh for review in a subsequent
+discussion. The original construction and verification certificates
+are unchanged. Independent human review is pending.
+
+The companion code checks finite computations. The analytic arguments,
+including transversality, gluing and global rank, require mathematical
+review. The final page gives background references and a guide to
+checking the argument.
+
+\clearpage
+\section{I. The exterior
+construction}\label{i.-the-exterior-construction}
+
+\subsection{Phase curves and the exceptional
+set}\label{phase-curves-and-the-exceptional-set}
+
+Let \(H_q\) be the tautological quaternionic line on
+\(\mathbb H\mathbb P^1=S^4\), regarded as a complex two-plane in
+\(\mathbb C^4\). Orient the sphere as in Part II §8. In physical
+coordinates indexed from zero put \(g_j=\exp(i\pi j/3)\) and \(f_j=1\).
+The isometry \(W\) has columns \(g^k/\sqrt6\) for \(k=2,3,4,5\). In Part
+I we identify its image with \(\mathbb C^4\) and write
+\(P_W=WW^\dagger\). Write \(K\) for a dark two-plane in this image and
+\(R\) for its orthogonal complement there. A phase vector has six
+entries of modulus one and is bright if it is in \(K^\perp\). Both
+\(f,g\) are always bright. A physical column of labels becomes a matrix
+row by taking its conjugate transpose.
+
+Normalize phase at the first site. On the other five angular variables
+take the four real components of \(P_K u\) in a local unitary dark
+frame, and the oriented vector of signed maximal minors of their angular
+derivative. Unitary changes of frame have real determinant one, so this
+vector field is globally defined. It is tangent to the level sets by the
+cofactor identity, with zero speed at rank loss. The flow on the torus
+exists for every time and depends smoothly on \(K\). Write \(u_a(t)\)
+for the curve starting at \(a=f,g\). Let \(v_a,b_a\) denote the velocity
+and acceleration at zero of \(P_W u_a(t)\). At a regular anchor
+\(v_a\ne0\), since the only real vectors in the complex span of \(1,g\)
+are constant. The same holds after conjugating the relative phases.
+
+Set \[
+m=\|v_f\wedge v_g\|^2+\|v_f\wedge b_f\|^2+\|v_g\wedge b_g\|^2.
+\]
+
+Use the anchors and their samples at times \(\pm\delta m\), for a
+sufficiently small constant \(\delta>0\). Centered first and second
+divided differences of the projected samples approximate the velocity
+and acceleration with uniform error \(O(t^2)\) at time magnitude \(t\).
+Uniformity follows by compactness of the Grassmannian. Thus the
+corresponding sum differs from \(m\) by at most \(C t^2\), less than
+\(m/2\) when \(m>0\) for the indicated choice. The six vectors span
+wherever \(m>0\). At \(m=0\) they reduce to the two anchors.
+
+The derivative at \(a\) on real angles is
+\(\theta\mapsto P_K(i a\theta)\). Its orthogonal cokernel is the
+intersection of \(K\) with \(a\mathbb R^6\). In the four Fourier slots
+the possible normals at the two anchors form the real spaces \[
+N_f=\{(z,r,\bar z,0)\},\qquad N_g=\{(0,z,r,\bar z)\},
+\qquad z\in\mathbb C,\quad r\in\mathbb R.
+\] This follows by conjugate symmetry of real Fourier coefficients. When
+a regular projected acceleration is collinear with the velocity, the
+real angular tangent \(\theta\) satisfies \[
+\theta^2\in{\rm span}_{\mathbb R}(1,\Re g,\Im g,\theta).
+\] Indeed, after division by the anchor the acceleration is
+\(i\eta-\theta^2\) for a real vector \(\eta\). Take real parts in the
+complex span of \(1\), the relative phase and \(\theta\). Completing the
+square, shifting by a constant and rescaling yields the square-root
+sheets used in §3.
+
+\subsubsection{When both projected tangents
+agree}\label{when-both-projected-tangents-agree}
+
+Assume a regular tangent satisfying the square condition has the same
+projected complex line as a real angular tangent at the other anchor.
+The latter need not be regular. In the equality of projected tangents
+the difference before projection belongs to the complex span of \(1,g\).
+Divide by an anchor, absorb the nonzero proportionality into a real
+scaling and a rotation of the relative phase, and absorb the real parts
+of the two remaining constants by real shifts. We obtain \[
+d(\theta-i b)=\eta+i a,\qquad d_j=e^{it_j},
+\] where \(a,b\) are real and the nodes \(t_j\) are equally spaced,
+possibly reversed. Thus \(\sin t_j\,\theta_j=a+b\cos t_j\). Write
+\(\theta^2=A+B\cos t+C\sin t+D\theta\) at the nodes. The trigonometric
+polynomial \[
+(a+b\cos t)^2-\sin^2t\,(A+B\cos t+C\sin t)
+-D\sin t\,(a+b\cos t)
+\] vanishes on all six nodes. Its degree is at most three. Discrete
+Fourier orthogonality leaves only a third harmonic. Its values at 0 and
+\(\pi\) are therefore opposite, yet both are squares. Thus \(a=b=0\).
+The supports of the two shifted tangents lie on an antipodal pair. On
+the other four nodes the affine trigonometric term vanishes, hence
+vanishes identically. All nonzero entries of \(\theta\) are equal. If
+both tangents satisfy the square condition, the opposite signs of the
+relative phase at the two antipodes force a single common site. This is
+precisely a bright physical coordinate. Conversely, at such a point a
+regular anchor's unique local phase curve only changes the omitted site,
+and \(m=0\).
+
+If just \(f\) is singular and \(g\) regular with \(m=0\), let \(\ell\)
+be the regular projected tangent line and put
+\(d_*=\dim_{\mathbb R}(N_f\cap\ell^\perp)\). For \(d_*=1\) the normal is
+determined. The dark plane contains it and is perpendicular to \(\ell\),
+leaving a complex projective line of possibilities. Together with the
+two real square-root parameters this gives at most four dimensions. When
+\(d_*>1\), some real direction of \(\ell\) annihilates \(N_f\) for the
+real inner product and is a projected \(f\) tangent, by dimension and
+orthogonality. The preceding argument leaves only finitely many regular
+tangent classes, supported at one site or an equal antipodal pair after
+shifting. The case \(d_*=3\) would require the projected line to be the
+last mode, impossible for a \(g\) tangent with Fourier slots
+\((p,q,r,\bar q)\). This leaves at most one projective normal parameter
+and two plane parameters. The opposite anchor order follows by
+reflection. These sets admit finite smooth semialgebraic
+stratifications, since the finite jets are algebraic in local algebraic
+frames.
+
+\section{1. Starting pencil and the full interval
+test}\label{starting-pencil-and-the-full-interval-test}
+
+Use unnormalised phase anchors \(f_j=1,\ g_j=\exp(i\pi j/3)\) and
+isometry \(W\) with normalised Fourier columns of modes \(2,3,4,5\). In
+the dephased picture the dark plane is \(W U(s) H_q\), the physical
+plane is \(D(s) W U(s) H_q\). If \(D=\operatorname{diag}(e^{i\phi_j})\)
+and \(U'=-i\sum \phi'_j W^\dagger e_je_j^\dagger W U\), the physical
+isometry has zero compressed derivative. The projected connection in the
+Hopf frame is exactly BPST, independently of the scalar field \(s(q)\).
+The same identity survives concatenations with paths depending on
+another scalar inside open constant plateaux. All phase labels
+constructed in dephased coordinates are multiplied by \(D\) before
+taking adjoints.
+
+For the ideal path use the skew-unitary matrix
+
+\[
+\Omega=L^{-1/2}
+\begin{pmatrix}
+0&a&b&c\\-a&0&\bar c&-\bar b\\-b&-\bar c&0&\bar a\\-c&\bar b&-\bar a&0
+\end{pmatrix},
+\qquad L=|a|^2+|b|^2+|c|^2.
+\]
+
+Take \((a,b,c)=A+s(B-A)\) with endpoints from the table construction in
+§2. Use \(s=0.14\) below mass \(0.48\) and \(s=1\) above mass \(0.50\),
+with a smooth transition. The mass is the squared projection of the
+second source basis vector onto the dark plane in the four-dimensional
+Fourier coordinates. For each parameter take an orthonormal quaternionic
+frame with that fixed vector as its first member and its quaternionic
+mate as the second. Complete smoothly over the interval. The unitary
+relating these frames lifts the ideal path and keeps the fixed vector
+unchanged. Thus the mass variable is independent of the motion.
+
+Write \(m\) for the sum of squares of the three cofactor wedge norms
+defined above. Its possible zeros when both anchors are regular are
+exactly the coordinate probes. At one singular anchor, say \(f\),
+parameterise its normal by \(Fx=(z,r,\bar z,0)\) and take the dark plane
+spanned by \(Fx,JFx\), where \(Jv=\Omega\bar v\). Use the three affine
+charts where one of \(\Re z,\Im z,r\) is 1 and the other two are in
+\([-1,1]\). Reflect and conjugate for a singular \(g\). For \(g\)
+regular take its angular cofactor \(w\), as in §2. Curvature can fail
+only when \(P\times Q=0\) in the notation there. A vanishing cofactor
+also makes this cross product zero. The test for saddle type is a strict
+negative determinant of the restricted form of the real normal. For its
+computation one may set the sixth angular coordinate to zero instead of
+imposing zero mean. The three remaining constraint rows are the real
+normal and the real and imaginary parts of its quaternionic mate,
+restricted to the first five entries. The complementary-minor formula in
+§2 gives the determinant sign. When the rows are dependent the numerator
+is zero, so a strict negative result certifies their rank.
+
+The verifier in §5 covers all three regions, both anchor orders and all
+projective charts in \textbf{1,781,316 box visits}. It accepts a box only by
+excluding its mass, by a nonzero cross product, by a nonzero cofactor
+and a strictly indefinite saddle test, or by inclusion in one of the
+three small endpoint boxes in §2. In particular there is no double
+singularity. All one-singular failures outside the three enclosures are
+saddles. The closed transition band has neither an elliptic nor a
+parabolic failure. Coordinate probes miss this band by the second
+verifier in §5. In fact for site \(j\) its mass is
+
+\[
+d_j=1-\frac{L+|-a g_j^2+\bar c g_j^4-\bar b g_j^5|^2}{4L}.
+\]
+
+The even sites have \(d_j<0.48\) and the odd sites have \(d_j>0.50\) on
+the entire ideal path, by positive Bernstein coefficients. On each
+constant plateau the coordinate projection has the single ordinary
+simple Hopf zero where the bright quaternionic line contains
+\(W^\dagger e_j\). For generic small changes of the orientation the six
+points are distinct with both anchors regular, by codimension one more
+than the coordinate condition. These conclusions persist for
+sufficiently close paths with constant endpoint plateaux by compactness,
+including absence of extra coordinate zeros. The allowed closeness is
+uniform in position, with no speed restriction in the transition.
+
+\section{2. Three certified
+transports}\label{three-certified-transports}
+
+Use the four complex Fourier coefficients in modes \(2,3,4,5\) and
+normalized six-site inverse Fourier synthesis \(W\). All formulas below
+use the \(f\)-singular, \(g\)-regular coordinates. For a \(g\)-singular
+case first apply the isometric antiunitary reflection
+\(u_j\mapsto g_j\overline{u_j}\). On the quaternionic coefficient triple
+it acts by \((a,b,c)\mapsto(-a,b,-\bar c)\) up to the normalizing
+radius. Transform the output back by the same reflection.
+
+For \(x=(x_0,x_1,x_2)\in\mathbb R^3,\ w=(a,b,h,k,c)\in\mathbb R^5\),
+write \(F x=(x_0+ix_1,x_2,x_0-ix_1,0)\), \(Tw=(a+ib,h+ik,c,h-ik)\). Set
+\(q_s=A+s(B-A)\), where \(A=(3441+5994i,5285-4722i,-720+1215i)\) and
+\(B=(4127+5416i,5084-4459i,-2562-1161i)\). Write \(Jv=\Omega\bar v\),
+with the skew-unitary \(\Omega\) of §1 for this (reflected if
+appropriate) triple.
+
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Seed & Chart centre $x$ & Gauge & Increment $\mu$\\
+\midrule
+$g,\ s=0.14$ & $(-0.41069046,0.15264506,1)$ & $w_0=1$ & $(5+2i)/8$\\
+$f,\ s=1$ & $(0.34643039,-0.23536131,1)$ & $w_0=1$ & $(-3+i)/4$\\
+$g,\ s=1$ & $(1,-0.80917906,-0.26110020)$ & $w_2=1$ & $(1-3i)/8$\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Seed & $\det H_0$ & $\det H_1$ & Parabolic time\\
+\midrule
+$g,\ s=0.14$ & $0.01959195$ & $-0.02809906$ & $(0.41418,0.41431)$\\
+$f,\ s=1$ & $0.03074698$ & $-0.04766786$ & $(0.40893,0.40906)$\\
+$g,\ s=1$ & $0.04987599$ & $-0.08664283$ & $(0.35205,0.35218)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+Each specified affine \(x\)-box, of half-width \(10^{-5}\) in both free
+coordinates, contains exactly one root. The root has a unique \(w\) in
+the indicated chart. The final column is a certified open interval for a
+simple Hessian determinant zero. There are no other Hessian sign changes
+along any listed transport.
+
+The six scalar equations have four angular rows from
+\(\langle Fx,Tw\rangle=\langle JFx,Tw\rangle=0\). For the two curvature
+rows put \[
+ P=(h,k,c),\quad Q=(a^2-b^2+2ac+h^2-k^2,\ 2ab-2bc-2hk,\ 4(ah-bk)),
+ \]\[hQ_j-P_jQ_0=0,\quad j=1,2.
+\] At every listed root \(h\ne0\), so these are exactly collinearity of
+\(P,Q\). Numerical search located each candidate. All existence,
+uniqueness, sign and transport claims are certified by the accompanying
+source. The root-uniqueness check first bounds the inverse of the
+four-by-four angular matrix on the whole advertised \(x\)-box. Any
+hypothetical angular root necessarily belongs to the chosen \(w\) chart
+and lies within \(10^{-3}\) of its listed numerical centre. The joint
+Jacobian on the resulting six-box differs from its fixed approximate
+inverse identity product by sup-operator norm \(<0.031,0.019,0.015\),
+respectively. This proves at most one root. A second frozen-Jacobian
+contraction in boxes of radius \(10^{-10}\) proves existence and gives
+enclosures used below.
+
+At the certified root take \[
+ n=Fx/\|Fx\|,\qquad \ell=-Tw/\|Tw\|,\qquad Y=Jn,\qquad Z=J\ell .
+\] The minus sign fixes the sign convention for all three increments in
+the table. These four vectors are Hermitian-orthonormal because the two
+angular equations place \(\ell\) in the orthogonal complement of the
+quaternionic line through \(n\). For \(0\le t\le1\) put \(u=t\mu\) and
+\[
+ y=Y+uZ,\quad z=Z-\bar uY,\qquad
+ \Omega_t={y n^T-n y^T+z\ell^T-\ell z^T\over\sqrt{1+|u|^2}} .
+\] This is skew-unitary with \(\Omega_0=\Omega\). The same
+\(x,w,n,\ell\) solve the defect throughout, and the transported physical
+dark plane is \(\operatorname{span}_{\mathbb C}(n,y)\). No endpoint
+perturbation is needed.
+
+In computing the angular and curvature Jacobians one may omit the
+positive common denominator of \(\Omega_t\). In the \(x,w\) derivatives
+\(\Omega_t\) is held fixed, as required for the projective singular
+sheet of that particular Hopf orientation. The angular four-by-four
+minor and full six-by-six Jacobian determinants are quadratic
+polynomials of \(t\), since only the real and imaginary \(J_tFx\) rows
+vary linearly. On the full interval their certified absolute lower
+bounds are \((0.444,16.32),(0.255,20.40),(2.588,27.64)\). Eliminating
+the angular block shows that the two curvature equations have
+nonsingular two-dimensional Jacobian on the projective singular sheet.
+These bounds establish a common local transport tube in which this
+tracked defect is the sole one, by compactness, including at the
+parabolic Hessian crossing. They do not assert root exclusion on the
+entire four-sphere outside that tube.
+
+For singular-centre angular rank take \[
+ H(t)=\begin{pmatrix}\Re Wn\\ \Re Wy\\\Im Wy\\\mathbf 1\end{pmatrix}.
+\] It has rank four throughout, by interval-certified minors, so the
+\(f\) angular map has real rank exactly three, and \(g\) has real rank
+four already by its four-by-four minor. Every component of \(Wn\) is
+bounded away from zero, excluding physical coordinate zeros on these
+transports. The endpoint Hessian on \(\ker H(t)\) is the restriction of
+\(\operatorname{diag}(\Re Wn)\). Its determinant in an orthonormal
+kernel basis is the complementary-minor identity \[
+ {\sum_{i<j}(\Re Wn)_i(\Re Wn)_j\,\det(H_{\widehat{ij}})^2
+ \over\sum_{i<j}\det(H_{\widehat{ij}})^2}.
+\] Its numerator has degree at most four in \(t\). The degree-four
+Bernstein coefficients have signs \(+,+,-,-,-\) in all three cases.
+Descartes after \(t=z/(1+z)\) and the opposite endpoint signs imply
+exactly one root, counted with multiplicity. Hence the root is simple.
+At each endpoint \(t=1\) the determinant is negative. Two explicit
+Cramer kernel generators of \(H(1)\) project via \(W^*\) to
+complex-independent vectors (the verifier checks a nonzero complex
+minor). Thus the saddle's two distinct null lines have independent
+projections and both simple phase branches can be used.
+
+Finally the real map \(N_f\to\ell\) has rank two because a minor of
+\(\Re(F^*\ell),\Im(F^*\ell)\) is nonzero, so \(d_*=1\) throughout. The
+mean-zero angular vector \(\theta\) at \(g\) has six distinct entries.
+Its six-column structural determinant with columns
+\(1,\Re g,\Im g,\theta,\theta\Re g,\theta\Im g\) has respective values
+approximately \(-3.14751,-6.65531,134.68286\), each certified strictly
+nonzero. These checks use the fixed transported line and angular vector.
+
+The standalone verifier is \texttt{verify\_transports.py} in the
+verification directory. It needs only NumPy for arbitrary finite preconditioner choice
+and mpmath's directed interval arithmetic. Since all approximate
+inverses are enclosed as exact dyadic constants and then
+interval-verified, their floating computation does not certify anything
+by itself.
+
+\textbf{Shortened paths preserving the original mass plateaux.} Stop all
+three transports at \(t=1/2\), equivalently halve all tabulated
+increments and reparameterize to \([0,1]\). The terminal Hessian
+determinants are then \(-0.00473609,-0.00895517,-0.02285712\),
+respectively. The Cramer independence test also passes at all three
+shortened endpoints. Evaluating the normalized transported \(e_2\)-mass
+over 64 outward interval cells, using reflected slot \(3\) in the two
+\(g\) charts, bounds the three mass ranges by
+\((.1653,.3044),(.7697,.7994),(.6746,.6822)\). Thus the first repair
+stays in a low plateau below \(.31\) while the other two stay above
+\(.67\), without shortening the motion to a barely parabolic endpoint.
+
+\textbf{A genuine physical generator unfolds either saddle coordinate.}
+At each shortened endpoint \(Wn\) is real with all six entries nonzero.
+Let \(\theta\) run over the mean-zero two-dimensional real nullspace of
+the singular \(f\) Jacobian. A source generator \(iA_j\),
+\(A_j=W^*e_j e_j^*W\), varies the eliminated gradient paired with this
+\(\theta\), up to a common nonzero factor/sign, by \[
+  \Re\langle i A_jn,\ W^*(i\theta)\rangle
+  =(\Re Wn)_j\,\Re(P_W\theta)_j .
+\] This follows from differentiating the dark normal against a bright
+tangent. If this vanishes for all \(j\), then \(\Re(P_W\theta)=0\),
+hence \(\|P_W\theta\|^2=\theta^T\Re(P_W\theta)=0\). A real vector in
+\(\mathrm{span}_{\mathbb C}(f,g)\) is constant, and the mean-zero
+constraint forces \(\theta=0\). The six real controls thus span the full
+dual of the two-plane of saddle tangents. Any desired first variation of
+either of the two anchor Morse coordinates (holding the other to first
+order) can be produced by one fixed real linear combination of the
+physical generators. Such a constant sum generator is itself exactly
+realizable by a single scalar pulse together with the corresponding
+diagonal phase compensation. No abstract bracket-control velocity is
+needed at the repaired centre.
+
+\textbf{Why the real polynomial Jacobian is the actual complex curvature
+Jacobian.} Near a regular \(g\) with mean-zero angular tangent
+\(\theta\), put
+\(V_\theta=\mathbb R^6/\mathrm{span}_{\mathbb R}(1,\Re g,\Im g,\theta)\).
+For real input \(h\) solve \(P_K[g(-h+i\eta)]=0\) for real \(\eta\),
+possible by angular surjectivity and smoothly with a fixed local right
+inverse. Associate to \(h\) the class of \(P_W[g(-h+i\eta)]\) in
+\(R/\ell\). Different choices of \(\eta\) give the same class. The
+kernel consists exactly of real parts of complex combinations of
+\(1,\bar g,\theta\): the forward direction follows after restoring the
+two omitted bright modes. The converse chooses the imaginary part of the
+very same complex combination as \(\eta\). Hence this defines a smooth
+family of real-linear isomorphisms \(V_\theta\to R/\ell\). The actual
+phase-curve acceleration class is its value at \(h=\theta^2\), up to a
+nonzero real scale from the chosen tangent normalization. The mode
+\(2,3\) coefficients of \(\theta\) and \(\theta^2\) are precisely
+\(P,Q\) used in the verification, and the two polynomial residuals form
+coordinates on this quotient since \(P_0\ne0\). Therefore the certified
+Jacobian identifies a transverse zero of the \emph{actual} complex
+projected regular-arc curvature, with the claimed two real components.
+Together with the normal submersion for the two singular anchor
+coordinates in a fixed Hopf orientation, this gives the joint
+four-dimensional transversality needed for the auxiliary defect disk.
+
+\section{3. From certified paths to an exact horizontal
+family}\label{from-certified-paths-to-an-exact-horizontal-family}
+
+For each of the three defects pin its source point \(q_i\) by matching
+the moving frame \((n,y/\|y\|,\ell,z/\|z\|)\) to the initial one. Use
+the shortened path. The local family at a fixed path value has only the
+designated zero of \(m\) in a uniform ball about \(q_i\). Indeed there
+are no coordinate or double incidences nearby. The real normal equation
+is transverse in a fixed Hopf pencil, since variation of a nonzero
+normal into the bright quaternionic line supplies all four real
+directions and hence its restriction to the two real angular tangents is
+surjective. On that sheet the other two equations are transverse by §2.
+Compactness in the path parameter gives a common ball. Use a scalar
+cutoff equal to the final parameter on a smaller ball and to the initial
+parameter outside the larger one. On its closed transition annulus \(m\)
+has a positive minimum. At the end the remaining simple zero is a
+saddle. The three balls can be taken disjoint inside the constant
+plateaux.
+
+The ideal unitary paths need only be followed uniformly closely by
+horizontal paths before any saddle edits. The compressed physical
+rank-one projectors Lie-generate \(\mathfrak u(4)\) by the argument of
+Part II §7. Approximate a smooth path by products of small generator
+flows using the sum formula and the commutator loop, first on small time
+intervals for the elementary iterated brackets of a basis, then
+composing the intervals. Commutator loops tend uniformly to the identity
+as their time tends to zero, including at intermediate points.
+Reparameterize each individual scalar pulse smoothly flat at its ends.
+Concatenation gives the required approximation and exact horizontality,
+with no limit taken in the resulting connection. The three local paths
+start at the actual plateau orientations. All positive gaps on the
+compact annuli are preserved. In the inner constant balls transversality
+and the strict saddle sign persist under small constant changes.
+Elsewhere away from these transports and from the six prescribed probe
+neighbourhoods the only possible \(m\)-zeros are now single-anchor
+saddles. This follows by the closed conditions tested in §1 and
+compactness, excluding small open balls around the three transported
+centres in the original family.
+
+\subsection{Generic conditions used for the last local
+edits}\label{generic-conditions-used-for-the-last-local-edits}
+
+A small constant change of the initial right unitary acts submersively
+at every fixed base point. We use smooth transversality to finite
+semialgebraic strata of the exceptional set in the
+eight-real-dimensional Grassmannian, exactly as in the preceding
+dimension argument. Thus its inverse image is finite. We may assume at
+each remaining zero that the regular angular tangent line \(\ell\) has
+\(d_*=1\), that the real singular normal has no zero entries, and that
+the actual two normal and two curvature equations have nonsingular joint
+derivative on the base.
+
+Here are details justifying the extra generic assertions. For the
+regular \(g\) tangent \(\theta\) the projected line is spanned by
+\(W^\dagger (g\theta)\). Its two curvature equations reduce to
+\(\theta^2\in\operatorname{span}_{\mathbb R}(1,\Re g,\Im g,\theta)\). On
+the open sign sheets after shift and scaling,
+
+\[
+\theta_j=\pm\sqrt{1+B\Re g_j+C\Im g_j}.
+\]
+
+Exclude zeros of the radicands, the constant and binary classes, and the
+rank-deficient cases for \([1,\Re g,\Im g,\theta]\). The zero radicands
+cost one parameter. The rank-deficient cases cannot be regular angular
+tangents satisfying the curvature condition unless constant, by the
+nonzero second harmonic of a nonconstant first harmonic squared. On the
+strictly positive sheets the curvature test has derivative of rank two
+in the projective angular variables. Indeed differentiate the square
+identity modulo
+\(\operatorname{span}_{\mathbb R}(1,\Re g,\Im g,\theta)\).
+Multiplication by \(2\theta\) is invertible before quotienting, and
+adding a constant or rescaling the input maps to zero there.
+
+With \(d_*=1\) the normal is uniquely determined by the tangent. The
+possibility \(d_*>1\) costs one parameter by the initial tangent
+classification. Each entry of the real normal is, up to scale, a real
+two-by-two minor of the evaluations of \(g\theta\) on the plane of real
+Fourier normals vanishing at that entry. This minor is a nonzero linear
+combination of distinct products \(\theta_j\theta_k\) for \(j\ne k\).
+Indeed the normal plane has dimension two, and there is a
+nonproportional pair of its evaluation columns on non-antipodal sites.
+Otherwise its support would be an antipodal pair, impossible by strict
+polygon balance. The corresponding minor coefficient contains the
+nonzero sine of their angular separation. Independence of the distinct
+radicand square classes (take the valuation at each of the six distinct
+affine primes individually) shows that this minor cannot vanish
+identically on any sign sheet. Thus normal entries equal to zero cost
+one parameter too.
+
+To check the joint derivative in the ambient Grassmannian, first
+parameterise regular \(g\) planes by the tangent class \(\theta\) and a
+complex line in the complement of the projected tangent, giving four
+plus four real variables. This is a local coordinate system by
+uniqueness of the angular line. At each fixed \(\theta\) with \(d_*=1\),
+requiring the second bright line to be perpendicular to the unique
+possible normal imposes precisely two transverse real conditions.
+Equivalently the normal-incidence equations eliminate its two projective
+variables by orthogonality to the tangent, then impose that remaining
+complex condition. Hence the joint map has rank four, and transversality
+of the base gives the claimed derivative. All the discarded
+lower-dimensional strata have dimension at most three after adding the
+two remaining real plane parameters.
+
+We also arrange a scalar response at each saddle. On any constant
+plateau use a fresh scalar pulse, as in §2. In a transition we can use
+the existing scalar parameter if its velocity has a nonzero component in
+either of the two anchor Morse coordinates. This is a generic condition.
+For the finite-dimensional transversality argument vary the control
+velocities along the one-dimensional path by adding independently
+supported small smooth functions in each physical diagonal generator.
+Their values at any parameter of interest are arbitrary. A change of
+initial right unitary independently restores the unitary value there.
+Thus the value and the six velocities are jointly submersive, and the
+forbidden zero velocity response costs two further equations by the
+calculation in §2. A finite cover suffices on compact parameter
+intervals. One may extend the paths past plateau values and take the
+scalar cutoffs flat where the plateaux begin. Only their compositions
+with the base fields matter. The local transport annuli are already free
+of defects. For disjoint local cutoffs starting on a plateau, the
+additional paths can equally be encoded by left multiplication of the
+current unitary on the constant region. This keeps the right-unitary
+variation submersive. All generic choices can be kept inside the open
+gaps above.
+
+\section{4. Removing a single saddle without changing the boundary
+labels}\label{removing-a-single-saddle-without-changing-the-boundary-labels}
+
+We give the local argument for a singular \(f\) and regular \(g\). Swap
+them by reflection if necessary. Before the edit use each anchor and its
+two cofactor flow samples at opposite small times. The time magnitude
+can be taken constant on a neighbourhood of each saddle. Indeed, Taylor
+expansion in the regular cluster, with the two usual divided
+differences, gives a smooth three-plane
+\(H=\operatorname{span}_{\mathbb C}(f,g,g_+)\) and a smooth complex
+determinant \(D\) testing whether \(g_-\) belongs to it. Normalize the
+chord and divide the acceleration difference by its squared time and use
+a local bright volume form. At zero time this is the tested regular
+curvature up to a nonzero factor. The functions below depend smoothly on
+time through zero.
+
+At the defect, in the zero-time limit
+\(H=\operatorname{span}_{\mathbb C}(f,g,W\ell)\). Its only nearby phase
+point in the \(f\) chart is \(f\). Indeed a nonconstant real tangent
+there modulo \(f\) would make the projection of \(N_f\) onto \(\ell\)
+have real rank at most one, contrary to \(d_*=1\). The combination of
+\(f,g\) alone admits no nonconstant real tangent. Thus the five real
+angular variables after projective normalization have injective
+derivative into the quotient by \(H\). This persists uniformly near the
+point. Since \(f\) belongs to all the nearby three-planes, local
+injectivity excludes any other nearby phase in them. It follows that
+rank four holds when \(D\ne0\), and also at \(D=0\) provided at least
+one \(f\) auxiliary differs from \(f\).
+
+Solve three regular equations in the \(f\) chart. The remaining scalar
+equation has indefinite nondegenerate Hessian. Parametric Morse
+coordinates \(X,Y\) put it in the form \[
+XY=A B,
+\] where \((A,B)\) are the coordinates of the persistent anchor \(f\).
+The gradient condition at \(f\) is exactly \(A=B=0\). The cofactor
+curves at \(f\) have form \((A\exp t,B\exp(-t))\) for signed smooth
+times \(t\) of opposite strict signs, including at the stationary centre
+by smooth time integration. This follows by transforming the oriented
+maximal-minor vector field after regular elimination, which gives a
+nonzero smooth multiple of \((X,-Y)\).
+
+For zero cofactor time in the regular cluster, \((A,B,\Re D,\Im D)\) are
+local coordinates on the original base by §3. They remain coordinates
+for sufficiently small nonzero constant time, with a unique shifted
+centre in a fixed neighbourhood by the inverse function theorem. Away
+from this centre the unmodified samples span there. On a fixed annulus
+switch their time smoothly to the original shrinking time. Indeed on a
+compact annulus with \(m>0\) the centered difference estimate works for
+every sufficiently small positive time. This justifies the initial
+assertion about times, and avoids any use of a time bounded below at
+other punctures.
+
+Interchange the Morse axes if necessary to have nonzero scalar
+derivative of \(A\) in the control. Write \((A_0,B_0,D_0)\) for the
+local coordinates before changing the control. Fix a small number
+\(\rho>0\) and use \(x=A_0/\rho\). Inside \(|x|<1/2\) and a small
+neighbourhood of \((B_0,D_0)=0\) take a nonnegative smooth bump \(h\)
+supported strictly inside, positive near the origin. On that region
+prescribe the scalar control by the single equation
+
+\[
+A=\rho x(x^2-h^2).
+\]
+
+It is uniquely solvable near the original field by the nonzero
+derivative. Take the two auxiliaries in the exact Morse chart to be
+
+\[
+X_\pm=\rho(x\pm h),\qquad Y_\pm=B x(x\mp h).
+\]
+
+The products are \(AB\) exactly, with \(B\) evaluated at the new common
+control. If \(h>0\) the auxiliaries differ. If \(h=0\) they have
+coordinates \((\rho x,Bx^2)\) and can both equal the anchor only at
+\(x=B=0\). At \(x=0\) the control has not changed, so then \(B_0=0\)
+and, for rank failure, \(D_0=0\). This is precisely where \(h>0\).
+
+On an outer collar where \(h=0\) let \(\lambda\) rise smoothly from zero
+to one, put \(k=(1-\lambda)x^2+\lambda\), prescribe \(A=\rho x k\) and
+use
+
+\[
+(X_\pm,Y_\pm)=(\rho x\,\exp(\lambda t_\pm),B k\,\exp(-\lambda t_\pm)).
+\]
+
+Here \(t_\pm\) are the original signed time functions. For \(\lambda>0\)
+these points differ unless \(x=B=0\), already handled. At \(\lambda=1\)
+the original control and the original labels have returned exactly. All
+changes can be made in as small a neighbourhood as desired by first
+shrinking the coordinate box and choosing \(\rho\) sufficiently small.
+The common scalar motion can have large derivative, which is permitted
+by the connection calculation. Apply this edit in disjoint
+neighbourhoods. It only requires a transverse defect on the input side.
+The output can have a nontransverse real incidence.
+
+Thus the only remaining rank losses are the six coordinate points. On
+any compact complement of open balls around them the continuous fourth
+singular value has a strictly positive minimum. At the points themselves
+the unmodified shrinking-time formula has only the two anchors. This
+last assertion explains why replacing those caps remains indispensable.
+
+\section{5. Reproducible certificates}\label{reproducible-certificates}
+
+The first verifier is C++17, with ordinary IEEE binary64
+round-to-nearest operations and contraction disabled. Compile with
+\texttt{g++\ -std=c++17\ -O3\ -ffp-contract=off\ cover.cpp\ -o\ cover}
+and run the executable with no argument. A radius bounds all deviations
+from a floating centre. The sum and product radius rules use the
+triangle inequality and add a rounding allowance exceeding twice the
+unit roundoff on the new centre, with a further factor covering more
+than 30 unit roundoffs on the nonnegative radius computation. The
+additive floor dominates subnormal errors. Dyadic chart bisections are
+exact at the depths used. The lower transition threshold is tested at
+the binary representation of .48, slightly below the exact decimal. The
+covered parameter range for the transition starts at .125, containing
+the required .14. The endpoint-box test uses a strict inner margin
+relative to the quoted half-widths. The columns after the status are
+total visits, mass exclusions, curvature exclusions, saddle acceptances
+and terminal box inclusions.
+
+The four verifier files in the verification directory are
+\texttt{cover.cpp}, \texttt{coordcheck.py},
+\texttt{verify\_transports.py} and \texttt{cap\_seeds.py}. The first
+includes additional assertions that the two children cover each parent
+exactly. All 18 charts passed, with maximum depth 45. The mass test uses
+exact arithmetic in the real quadratic field. The transport test uses
+interval arithmetic for every root, Jacobian and Hessian claim. The last
+file verifies the two seed planes in Part II §2.
+
+\clearpage\section{II. The three-return
+construction}\label{ii.-the-three-return-construction}
+
+The key change is to put \textbf{both} auxiliary labels near one anchor
+at the same nonzero omitted angle. A single scalar control then solves
+both of their equations even when they take different signs in the
+remaining real fold coordinate. They can change their sign relation
+across an open region on which that coordinate vanishes. The other three
+labels protect rank there. The actual probe returns three times, with
+each of the three possible singleton assignments realised once. The
+control is shared by all six labels.
+
+\section{1. Exterior data and the gluing
+requirement}\label{exterior-data-and-the-gluing-requirement}
+
+Use physical sites \(0,\ldots,5\), the vectors
+\(f_j=1,\ g_j=\omega^j,\ \omega=\exp(i\pi/3)\) and the isometry \(F\) of
+normalized Fourier modes \(2,3,4,5\) onto \(W=\{f,g\}^\perp\). Put
+\(P=P_W\). Write \(H_q\) for the charge-one Hopf line in
+\(\mathbb C^4\), of complex rank two. The exterior construction gives
+the physical kernel and dephased dark plane
+
+\[
+K_{\rm phys}=D F U H_q,\qquad K=F U H_q ,
+\]
+
+where \(D\) is diagonal unitary, \(U\) is unitary, and \(V=DFU\)
+satisfies \(V^\dagger dV=0\). On a scalar control path with
+\(D=\operatorname{diag}(\exp(i\phi_l))\) the equation used is
+
+\[
+U'=-i\sum_l \phi_l' F^\dagger e_l e_l^\dagger F U.
+\]
+
+Before restoring \(D\), the bright vectors include \(f,g\). We take two
+labelled auxiliaries near each and form the physical rows by conjugate
+transposition after multiplying by \(D\). Global normalization of each
+dephased column at component zero makes projective chart changes exact.
+A retained reference other than zero can therefore be used in a local
+proof.
+
+The input from Part I is as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  The six labels span \(K^\perp\) off six distinct points, one per
+  physical coordinate. Each point has a neighbourhood on which the
+  embedding is a fixed Hopf pencil after constant unitary
+  identification. On this neighbourhood the labels are the two anchors
+  and their two cofactor flow samples at opposite times for each anchor.
+  The time magnitude is positive off the point.
+\item
+  At the point for \(j\), the vector \(a=e_j\) is bright. The four
+  angular variables remaining after removal of common phase and site
+  \(j\) are regular at both anchors. The coordinate projection \(P_K a\)
+  has a single simple zero there, and no other physical coordinate is
+  bright nearby.
+\item
+  These six neighbourhoods can be made pairwise disjoint, away from the
+  single-singular edits of Part I. We perform all subsequent changes
+  strictly inside them. A new scalar path can be started where the
+  previous control is constant. The same formula for \(V^\dagger dV\)
+  applies to the composite. In particular diagonal phases at the end of
+  one motion persist in all six rows on the next region.
+\end{itemize}
+
+The cofactor field is the vector of signed maximal minors of the four
+real dark equations in five normalized angles. Its flow preserves the
+equations, with nonzero speed at regular points. The exterior test \(m\)
+in Part I is the sum of the three squared wedge norms of projected
+velocities and accelerations. On compact sets where \(m>0\) the two
+opposite small flow times and the anchors span, uniformly for every
+sufficiently small positive time magnitude. This follows by the centered
+first and second divided differences, with error \(O(t^2)\). In
+particular a shrinking time can be matched on a closed annulus to a
+constant small time. The annulus may be chosen as small as needed before
+selecting that time.
+
+\section{2. Steering within the coordinate
+family}\label{steering-within-the-coordinate-family}
+
+It suffices by cyclic symmetry to take \(j=5\). The formula is applied
+at all six sites after cyclic relabelling and removal of the constant
+phase of \(g\). Throughout this proof powers, exponentials and products
+of phase vectors are componentwise unless a matrix operation is
+indicated.
+
+At a coordinate zero the bright space is
+\(\langle f,g,a,h\rangle_{\mathbb C}\). Restricted to the five retained
+sites the class of \(h\) modulo \(1,g\) is a point in \(\mathbb{CP}^2\).
+The five Laurent monomials \(1,g,g^{-1},g^2,g^{-2}\) give a basis there
+by the degree-four polynomial root test. With \(\zeta=g_j\) use
+homogeneous coordinates
+
+\[
+h=xg^{-1}+yg^2+zg^{-2},\qquad [X:Y:Z]=[x-\zeta^{-1}z:y:z].
+\]
+
+The retained \(f\) derivative is singular precisely on \(|Y|=|Z|\), and
+the retained \(g\) derivative on \(|X|=|Z|\). For \(f\), a nonconstant
+real bright vector on the retained sites requires exactly that a nonzero
+complex multiple of \(h\) can be made real by adding \(1,g\). The
+opposite second Fourier coefficients must be conjugate. For \(g\) divide
+by \(g\) first. On the retained sites
+
+\[
+g^3=-(\zeta^3+\zeta^2 g+\zeta g^2+\zeta^{-1}g^{-2}+\zeta^{-2}g^{-1}).
+\]
+
+The opposite second coefficients of \(h/g\) are \(-\zeta z\) and
+\(x-\zeta^{-1}z\), which proves the other claim. When \(Z=1\) the four
+chambers are products of the inside and outside of the unit circles for
+\(X,Y\). Regular points with \(Z=0\) connect to the outside/outside
+chamber by a short regular path.
+
+Thus one can approach the \(f\) wall from any chamber while keeping
+\(g\) regular. The next two explicit wall points suffice. Choose
+\(Z=1,\ Y=i\) and \(X=0\) or \(2\) according to whether the \(g\)
+chamber is inside or outside. Put \(x=X+\bar\zeta\), \(k=1-i\). On the
+retained sites let \(b\) be \(k h+\overline{kx}\,g\) minus its value at
+site zero, setting \(b_5=0\). It is real by the conjugate coefficient
+test. At this plane the full \(f\) angular tangent modulo common phase
+is generated by \(a,b\). The real dark normal is
+
+\[
+n=\big((\sqrt3-1)/2,-\sqrt3,1+\sqrt3,-(3+\sqrt3)/2,1,0\big).
+\]
+
+The following values follow by multiplication with
+\(P=I-(ff^\dagger+gg^\dagger)/6\). The last section includes an exact
+check.
+
+\begingroup\small\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Value & \(X=0\) & \(X=2\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\sum_l n_l b_l^2\) & \(18+6\sqrt3\) & \(90-18\sqrt3\) \\
+\(\Re(n_2(Pb)_2)\) & \(1\) & \(-3-2\sqrt3\) \\
+\(n^\dagger g^2\) & \(-3-3i\) & \(-3-3i\) \\
+\(\Im(-i n_0(Pa)_0)\) & \((\sqrt3-1)/8\) & \((\sqrt3-1)/8\) \\
+\end{longtable}\endgroup
+
+In particular the retained \(f\) root is a simple fold. The generator at
+the antipodal site 2 changes the fold tilt without changing the
+coordinate condition to first order, whereas the site-0 generator moves
+the coordinate.
+
+\section{3. A one-parameter family through the
+fold}\label{a-one-parameter-family-through-the-fold}
+
+Let \(F_0\) be a fixed isometry onto \(W\) identifying a Hopf fibre at
+\(q_0\) with this central dark plane \(K_0\). With
+\(E_l=e_le_l^\dagger\) use the generator and dephased family
+
+\[
+D_*=\eta E_2+\varepsilon E_0,\qquad
+B_*=P D_*P,\qquad K(q,c)=\exp(-icB_*)F_0H_q ,
+\]
+
+where \(\eta=\pm1\) and \(\varepsilon>0\) is fixed sufficiently small.
+The compensating physical diagonal is \(\exp(icD_*)\). The coordinate
+condition \(P_{K(q,c)}a=0\) defines a unique Hopf point \(\chi(c)\) at
+each fixed \(c\). Indeed the corresponding fixed nonzero four-vector is
+\(F_0^\dagger\exp(icB_*)a\), and the required dark Hopf line is the
+orthogonal quaternionic line. The derivative in the four base variables
+is invertible, by the quaternionic graph chart. Since \((Pa)_2=0\), the
+trace has speed \(O(\varepsilon)\) on the small control interval. Its
+derivative at zero is nonzero by the last row of the table and
+
+\[
+\partial_c P_{K(q,c)}=-i[B_*,P_{K(q,c)}].
+\]
+
+We work on an interval where \(\chi\) is an embedding. The two signs of
+\(\eta\) access the two possible \(f\) chambers for small positive
+\(c\).
+
+\subsection{Exact reduction in a signed real
+coordinate}\label{exact-reduction-in-a-signed-real-coordinate}
+
+Fix the reference phase at 0. Write \(u\) for the omitted angle relative
+to the \(f\) anchor. Solve three regular retained equations for three
+hard angles, leaving one soft variable in direction \(b\). The remaining
+real equation has nonzero second derivative by the first row of the
+table. The other eliminated coordinates have zero soft derivative at the
+fold and the cokernel kills their second-order contribution. Reverse the
+sign of the equation if needed. Subtract the critical value and take the
+smooth signed square root of the positive quadratic factor. This is the
+one-variable parametric Morse lemma. The full phase condition in this
+chart is exactly
+
+\[
+\xi^2+m(q,c,u)=0.
+\]
+
+Here \(m\) is a scalar critical value, unrelated to the exterior sum of
+squares. On the trace all original equations are independent of \(u\)
+because \(a\) is bright. The elimination and the Morse chart there can
+be taken literally independent of \(u\). Let \(B(q,c)\) denote the
+anchor's signed coordinate at \(u=0\) and put \(A(c)=B(\chi(c),c)\).
+Thus
+
+\[
+m(q,c,0)=-B(q,c)^2,\qquad
+m(\chi(c),c,u)=-A(c)^2.
+\]
+
+At the fold, the derivative of the retained scalar gradient with respect
+to the antipodal control is a nonzero multiple of
+
+\[
+\Re\langle n,[P E_2 P,P_{K_0}]b\rangle=-\Re(n_2(Pb)_2).
+\]
+
+The corrections from differentiating the hard angles vanish in the
+cokernel, since at zero soft angle the anchor is an exact solution for
+all controls. The trace derivative contributes only \(O(\varepsilon)\).
+Consequently \(A'(0)\ne0\), uniformly away from zero as \(\varepsilon\)
+decreases. Choose the sign of \(\xi\) to have \(A'(0)>0\), and shrink
+the interval so \(A\) is strictly increasing with \(A(0)=0\).
+
+At the centre the derivative \(m_{cu}\) is a nonzero multiple of
+\(\Re(i\langle n,\partial_cP_K a\rangle)\). Indeed the omitted variation
+vanishes on the whole central angular chart, so the first-order
+critical-point shift in this derivative gives zero. The table shows this
+mixed derivative is nonzero and of order \(\varepsilon\). Choose a small
+fixed nonzero signed angle \(\alpha\) so that for
+\(\widetilde m(q,c,s)=m(q,c,s\alpha)\) one has, on a sufficiently small
+chart,
+
+\[
+\widetilde m_{cs}<-k_0<0,\qquad 0\le s\le1 .
+\]
+
+Since \(\widetilde m_c(q_0,0,0)=0\), it follows that
+\(m_c(q,c,\alpha)<0\) after shrinking again. There is a unique smooth
+control inverse
+
+\[
+c=\mathcal C(q,\xi),\qquad m(q,\mathcal C(q,\xi),\alpha)=-\xi^2 .
+\]
+
+It works equally for either sign of \(\xi\). This is where the use of
+one common omitted phase makes two independently labelled branches
+possible with a single scalar control.
+
+\section{4. A rank test uniform even when the regular samples approach
+each
+other}\label{a-rank-test-uniform-even-when-the-regular-samples-approach-each-other}
+
+This step controls the whole tube, including the places at which the two
+\(f\) auxiliaries coincide. Let \(K\) vary among nearby complex planes
+in \(W\), put \(v=P_K a\), and let \(G(z)\) be the regular continuation
+of \(g\) with omitted entry \(g_j z\), \(|z|=1\). At \(v=0\) its
+retained entries are exactly those of \(g\) for all \(z\). The retained
+derivative is invertible there, so compactness and local uniqueness give
+a smooth periodic family for all nearby planes. Use two distinct samples
+\(z_1,z_2\), neither equal to 1.
+
+\textbf{Claim.} When \(v\ne0\), the four vectors \(f,g,G(z_1),G(z_2)\)
+span, or else their common three-plane has no other normalized phase
+vector with retained entries near those of \(f\). In particular any
+\(f\) auxiliary with nonzero small omitted angle, on either fold branch,
+suffices for rank four in the latter case.
+
+Use \(v\) as a normal coordinate to the coordinate family, in a smooth
+dark frame. This is possible because varying the dark plane in the
+Grassmannian moves the projection of the nonzero bright vector \(Pa\) in
+both complex directions. For any fixed nearby plane with \(v=0\),
+linearization of the retained equations is the same real-linear inverse
+applied to the forcing \((z-1)g_j v\). The expansion on the retained
+indices is
+
+\[
+G(z)-g=(z-1)U+(\bar z-1)V+O(|v|^2),\qquad U=-g^2\bar V .
+\]
+
+Here \(U,V\) denote vectors of order \(O(|v|)\) and the second equality
+follows from the linearized modulus for every \(z\). The remainder has
+the stated bound with two derivatives in the omitted angle and vanishes
+at \(z=1\). Extend the retained corrections by zero at \(j\).
+
+The divided first chord is \(a+c(z)=(G(z)-g)/((z-1)g_j)\), where
+\(c(z)=(U-z^{-1}V)/g_j+O(|v|^2)\). The divided difference of these
+chords with respect to \(z^{-1}\) gives \(-V/g_j+O(|v|^2)\). Both
+estimates are uniform even as the samples coalesce with each other or
+the anchor. This follows by smooth division at 1 and the mean-value
+estimate on short arcs, with the remaining separated pairs controlled by
+compactness.
+
+The vectors \(f,g,a+c(z_1)\) are independent. If the second chord is in
+their span, so is the last divided difference, whose coefficient on the
+first chord is \(O(|v|)\) by uniform independence. On the retained
+indices its contribution from that chord is \(O(|v|^2)\). Hence \(V\)
+belongs to the span of \(1,g\) up to \(O(|v|^2)\) there. The relation
+between \(U,V\) now gives
+
+\[
+c(z_1)_{\rm ret}=\lambda_0+\lambda_1g+\gamma g^2+O(|v|^2)
+\]
+
+with all coefficients \(O(|v|)\). Moreover \(|\gamma|\) is bounded below
+by a positive constant times \(|v|\). Indeed \(P_Kc(z_1)=-v\). Extending
+the displayed right side to all sites only introduces an extra multiple
+of \(a\) of size \(O(|v|)\) and hence a projected error \(O(|v|^2)\).
+Since the projected \(1,g\) vanish and \(P_K g^2\) is bounded, the lower
+bound follows.
+
+The retained space is therefore spanned by \(1,g,g^2+O(|v|)\). At the
+limiting plane the modulus equations near \(f\) on this three-space,
+after normalizing the reference entry, have nonsingular four-real
+derivative. A real trigonometric polynomial of order two vanishing at
+five distinct points must vanish identically, by the quartic test. This
+proves injectivity for the four derivatives arising from the complex
+coefficients of \(g-g_0\) and \(g^2-g_0^2\). The implicit inverse is
+uniform for all small perturbations, and \(f\) itself is an exact
+solution. A vector near \(f\) on the retained indices must consequently
+equal \(f\) there. Its remaining entry is then fixed by \(v\ne0\). This
+proves the claim without any lower bound on the angular separation of
+the samples.
+
+\section{5. A frozen exterior that admits the whole required angular
+path}\label{a-frozen-exterior-that-admits-the-whole-required-angular-path}
+
+Freeze the control at \(c=d>0\) small. The trace segment for the
+construction is
+
+\[
+t_L=-2d\le t\le d+\delta d^2=t_R .
+\]
+
+First take \(\varepsilon\) sufficiently small. Since the trace speed is
+\(O(\varepsilon)\) and \(A'(0)\) is bounded below, there is \(b_0>0\)
+such that \(B(\chi(t),d)\ge b_0 d\) on the segment. This follows by
+comparison with \(B(\chi(d),d)=A(d)\) and the uniform bound on the base
+derivative.
+
+The exact trace identity gives
+
+\[
+\widetilde m(\chi(t),d,s)-\widetilde m(\chi(t),d,0)
+=\int_t^d\!\int_0^s
+\widetilde m_{cs}(\chi(t),r,s')\,ds'\,dr .
+\]
+
+For \(t\le d\) this is nonpositive. For \(d<t\le t_R\) its absolute
+value is at most \(C\delta d^2\). Fix \(\delta>0\) small enough to make
+this less than \(b_0^2d^2/2\). For sufficiently small \(d\), on a thin
+closed tube about the entire segment, the positive branch
+
+\[
+\xi_d(q,u)=\sqrt{-m(q,d,u)}
+\]
+
+is therefore smooth for every angle from 0 to \(\alpha\), and for a
+slightly larger closed interval. The local eliminated coordinates stay
+in their chart by smallness. Use product coordinates \((t,y)\) on the
+tube with \(\chi(t)=(t,0)\) and \(y\in\mathbb R^3\), with end disks
+transverse to the trace. Round the corners away from the trace. This is
+possible for fixed \(d\) by taking the transverse radius sufficiently
+small.
+
+On an outer collar at this fixed control use the two \(g\) samples of §4
+and move the two \(f\) auxiliaries onto the positive sheet at
+\(u=\alpha\). This can be done from the literal cofactor values. The
+retained angular inverse at each anchor on the frozen tube implies that
+its omitted angular speed along the cofactor curve is nonzero.
+Sufficiently small constant opposite times therefore give two distinct
+nonzero angles of opposite signs. At \(g\), interpolate the angles to
+two fixed small nonzero values on their respective sides. At \(f\), move
+first the angle on the side of \(\alpha\), and then the other angle,
+maintaining at least one nonzero angle throughout. Use smooth cutoffs
+constant near each collar boundary. The frozen return \(\chi(d)\) lies
+strictly inside the tube, off this collar. Thus §4 proves rank at every
+step of the interpolation.
+
+\section{6. Switching the two labels and counting every
+return}\label{switching-the-two-labels-and-counting-every-return}
+
+Work inside the interpolation collar. Let
+\(\xi_{\rm out}(q)=\xi_d(q,\alpha)>0\). At the two ends,
+
+\[
+\xi_{\rm out}(\chi(t_L))>|A(t_L)|,\qquad
+\xi_{\rm out}(\chi(t_R))<A(t_R).
+\]
+
+These inequalities are exact. Compare \(m(\chi(t),d,\alpha)\) to its
+value \(-A(t)^2\) at \(c=t\), using the strictly negative control
+derivative at \(\alpha\).
+
+Choose \(t_-=-d/2,\ t_+=d/2\). Enclose the middle trace segment by a
+small ellipsoid in the tube coordinates whose boundary crosses the trace
+transversely at \(t_-,t_+\). Take \(\sigma=+1\) outside it and
+\(\sigma=-1\) inside it. The scalar function \(\xi(q)\) below is
+\textbf{identically zero on an open neighbourhood of the ellipsoid
+boundary}. Consequently \(\sigma\xi\) is smooth even there. On a collar
+adjacent to the exterior interpolation it equals \(\xi_{\rm out}\) with
+positive sign. Prescribe the following values on the trace.
+
+\begin{itemize}
+\tightlist
+\item
+  From \(t_L\) to \(t_-\) use \(\xi\ge0\), with \(\xi/(-A)\) decreasing
+  through 1 once simply, and zero on a final small interval. It starts
+  above 1. Match the frozen germ while still above 1.
+\item
+  Between \(t_-\) and \(t_+\) use a nonnegative smooth bump flat at both
+  end intervals and positive constant near 0. Take it increasing on the
+  left and decreasing on the right, with a height of order \(d\). It
+  crosses \(-A\) once on the negative side and \(A\) once on the
+  positive side, simply by strict monotonicity of \(A\).
+\item
+  From \(t_+\) to \(t_R\) go from zero to the prescribed frozen germ
+  while keeping \(0\le \xi<A\) throughout. This is possible by the
+  strict right-end inequality.
+\end{itemize}
+
+Cutoffs in strict-inequality intervals give the prescribed smooth germs.
+These data extend to the closed tube with \(\xi=O(\sqrt d)\) and the
+required zero neighbourhood. Explicitly extend the trace prescription
+constantly on small transverse disks in the interior, keep the frozen
+function on the end and outer collars, and use zero on a thin
+neighbourhood of the switching sphere. The prescriptions agree on the
+trace in any overlaps after taking the collars small. A subordinate
+smooth partition of unity preserves their trace restrictions, the exact
+smaller collars and the uniform bound. Take \(d\) small enough for all
+these values to be in the local inverse of §3.
+
+Set
+
+\[
+c(q)=\mathcal C(q,\xi(q)),\qquad
+f_2=(\xi(q),\alpha),\qquad f_3=(\sigma(q)\xi(q),\alpha).
+\]
+
+The last two pairs are the signed Morse coordinate and omitted angle,
+with all hard angles recovered by the same implicit inverse. Keep \(f\)
+itself and the three regular \(g\) labels at the new common control.
+Since the equation depends on \(\xi^2\), both \(f\) auxiliaries are
+exact solutions. On the outer collar the control is exactly \(d\) by
+uniqueness. The physical unitary there is precisely the one already
+prescribed at \(d\).
+
+An actual coordinate zero in the tube must lie at \(q=\chi(t)\) with
+\(c(q)=t\). The curve has been embedded on a slightly longer interval
+and the tube is chosen to meet it only on the indicated segment.
+Shrinking \(d\) keeps every control in this interval of local embedding,
+which can be fixed before shrinking the segment. By uniqueness of the
+inverse, the coordinate condition on the segment is exactly
+
+\[
+\xi(\chi(t))^2=A(t)^2.
+\]
+
+There are exactly three such points. A bit 1 in the table means the
+auxiliary takes the other retained template from the anchor. A bit 0
+means agreement after omission.
+
+\begingroup\small\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+Crossing & Sign of \(A\) & \(\sigma\) & \((f_2,f_3)\) bits & Local
+index \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Left exterior of the ellipsoid & \(-\) & \(+\) & \((1,1)\) & \(+1\) \\
+Negative interior & \(-\) & \(-\) & \((1,0)\) & \(-1\) \\
+Positive interior & \(+\) & \(-\) & \((0,1)\) & \(+1\) \\
+\end{longtable}\endgroup
+
+For the indices, the function \(\xi^2-A^2\) has the sign of
+\(c(\chi(t))-t\) by the negative derivative of \(m\) at the selected
+angle. At its zeros the derivatives differ by a positive factor. In
+trace coordinates the four-dimensional fixed-point determinant, relative
+to a frozen simple Hopf zero of index \(+1\), has sign
+\(\operatorname{sgn}(1-(c\circ\chi)')\). The three successive crossings
+have exactly the signs in the table. The other physical sites remain
+away from zero because \(g\) is retained-regular at the central
+coordinate plane. A second bright coordinate would itself give a
+nonconstant retained angular tangent there.
+
+At a return the two retained \(f\) templates are distinct. Their
+normalized difference divided by the signed coordinate difference tends,
+as \(d\) tends to zero, to a nonzero multiple of \(ib\) on the retained
+indices. This is independent of the retained \(f,g\) since \(b\) is
+nonconstant real and the five values of \(g\) do not lie on a real
+affine line. The three \(g\) labels supply \(g\) and the free coordinate
+direction, so the four bright dimensions are present. At every other
+point of the tube §4 gives rank four because the shared omitted angle of
+the two auxiliaries is nonzero. This includes the open set where
+\(\xi=0\). The labels can coincide there without rank loss.
+
+\section{7. Attaching the frozen model to each actual exterior
+point}\label{attaching-the-frozen-model-to-each-actual-exterior-point}
+
+It remains to justify the size, location and horizontal realization of
+the cap. This also ensures that a change made for one physical site does
+not reintroduce a singularity elsewhere.
+
+\subsection{Pinning the coordinate}\label{pinning-the-coordinate}
+
+At a given exterior point \(p\) choose the seed in §2 by the \(g\)
+chamber of the original coordinate plane. Choose \(\eta\) so the trace
+at \(d\) is in the original \(f\) chamber. This is possible because
+along the trace the signed fold tilt has nonzero first derivative with
+leading term odd in \(\eta\), and the \(g\) derivative remains
+invertible. Identify \(\chi(d)\) with \(p\) by a quaternionic isometry
+of the model base, acting by right composition of the model frame with a
+constant quaternionic unitary. This does not change any trace estimates.
+The identification is local to this construction. The Hopf input of each
+actual physical isometry remains the same \(H_q\).
+
+Join the original plane at \(p\) to the frozen model at \(p\) by the
+chamber paths of §2. Use a fixed interior path to a neighbourhood of the
+seed, then the transverse approach to the wall stopped at \(d\). These
+paths have minimum retained singular value at least \(c_1 d\) for both
+anchors, with \(c_1>0\) independent of sufficiently small
+\(\varepsilon,d\). To see this, the final segment has one simple
+vanishing factor, with uniform nonzero derivative at its limiting wall,
+and the other factors are bounded away from zero. The initial compact
+path can be kept a uniform distance from both walls. Lift to a smooth
+path of isometries onto \(W\) taking \(H_p\) to the specified dark
+planes. The endpoint freedom is \(U(2)\times U(2)\), connected, so the
+exact required endpoint frames may be imposed.
+
+On this ideal path the coordinate zero is pinned at \(p\) for every
+parameter. The retained angular matrices have uniformly bounded base
+derivatives because these are fixed Hopf pencils composed with unitary
+maps. Hence there exists \(k>0\) such that throughout a ball of radius
+\(kd\) about \(p\), both retained inverse tests hold along the whole
+path. No second coordinate can be bright at the pinned point, since it
+would contradict retained regularity. At any other point of this ball no
+coordinate can be bright either, by the same retained test for a site
+different from \(j\) and uniqueness for \(j\). Thus the two-regular
+classification in Part I implies \(m>0\) on every closed annulus in the
+punctured ball, uniformly along the entire ideal path.
+
+\subsection{Realizing the path horizontally with exact
+endpoints}\label{realizing-the-path-horizontally-with-exact-endpoints}
+
+Only uniform approximation is needed on the compact steering annulus,
+but the path can have exact endpoints. Here are details. The six
+rank-one projectors on \(F^\dagger e_l\) multiplied by \(i\) generate
+\(\mathfrak u(4)\). Their vectors span, and inner products between
+distinct projected sites vanish only for antipodal pairs. For two
+independent nonorthogonal vectors the commutator and its further
+commutator with the first projector give the two off-diagonal directions
+on their span, hence also the diagonal difference. Starting on this
+span, each further independent vector with nonzero projection to the
+span extends the full unitary algebra by the same computation using its
+projected direction, followed by commutators with the old algebra. A
+connected ordering along the nonorthogonality graph gives all of
+\(\mathbb C^4\).
+
+Arbitrarily small generator paths reach a neighbourhood of the identity.
+Indeed the real span of generators conjugated by products of arbitrarily
+small generator flows is the full Lie algebra. Differentiating those
+conjugations repeatedly at zero gives all iterated brackets in the span,
+which is closed in finite dimensions. Choose a basis of such conjugates
+with their conjugating paths in a prescribed tiny neighbourhood. The
+product of their one-parameter subgroups has invertible derivative at
+zero, and each factor can be followed by a short generator path,
+including conjugation and its inverse. The inverse function theorem
+proves the claim. Subdivide the ideal path finely and realize each short
+increment exactly, remaining uniformly close throughout. Reparameterize
+each pulse smoothly flat at both ends. Constant endpoint intervals can
+be inserted. The accompanying physical diagonal is always retained and
+only its compression has to match the unitary differential equation.
+
+Use the actual path with a scalar radial cutoff, at its initial value
+near the outside of the ball and its final value on the ball of radius
+\(kd/3\). Uniform closeness preserves the positive annulus margins, with
+no bound on control derivatives. On the final plateau start the last
+scalar pulse at \(c=d\), using the diagonal increment
+\(\exp(i(c-d)D_*)\) and the dephased rotation relative to \(d\). Any
+diagonal already accumulated is a constant common multiplier in this
+inner chart. The horizontal identity is therefore exact and there is no
+discontinuity at the join.
+
+\subsection{Sizes, times and supports}\label{sizes-times-and-supports}
+
+The trace displacement from \(p=\chi(d)\) is \(O(\varepsilon d)\)
+uniformly along the segment. Choose \(\varepsilon\) sufficiently small
+compared with the uniform constant \(k\), then take \(\alpha\), the
+overshoot constant and \(d\) as in §§3--5. The thin tube fits strictly
+inside the final plateau. Its transverse thickness can be taken
+arbitrarily small after \(d\) is fixed. There is only one frozen return
+outside the switching procedure, and it lies inside the tube. Thus on
+the compact portion of the frozen plateau outside the tube the two
+regular anchors have \(m>0\).
+
+Keep the original exterior time on an outer collar. On an intermediate
+annulus with the original field still fixed, interpolate smoothly from
+this time to a sufficiently small positive constant. The centered
+divided-difference bound applies to all intermediate times, by the
+original small-time choice of Part I and compactness of the annulus.
+Take the new time small enough for the subsequent compact steering
+annulus and the compact frozen complement, and for the exact angular
+interpolation in §5. It is allowed to depend on the chosen cap. The
+exact formulas of §§5--6 apply inside. All matches are on open collars
+with fixed label order. Using component zero to normalize each dephased
+vector, whose entries never vanish, removes any ambiguity coming from a
+local reference phase.
+
+Repeat on the six disjoint balls. There is now a single smooth physical
+isometry and one smooth field of six labelled phase vectors on all of
+\(S^4\). At each site its three simple coordinate zeros have total index
+one. There is no remaining coordinate or noncoordinate rank exception.
+
+\section{8. The matrix, connection and uniform singular-value
+bound}\label{the-matrix-connection-and-uniform-singular-value-bound}
+
+Write \(u_1,\ldots,u_6\) for the globally normalized dephased labels
+just constructed, in the order \(f,f_2,f_3,g,g_2,g_3\). The answer is
+the smooth matrix
+
+\[
+C_{rl}(q)=\overline{D_{ll}(q)\,(u_r(q))_l}.
+\]
+
+Every entry has modulus one. Its adjoint rows span the orthogonal
+complement of \(V(q)H_q\) by the construction. Thus its complex rank is
+four and its kernel is exactly \(V(q)H_q\) at every point. If \(Z\) is
+any local orthonormal Hopf frame, then
+
+\[
+(VZ)^\dagger d(VZ)=Z^\dagger dZ+Z^\dagger(V^\dagger dV)Z=Z^\dagger dZ .
+\]
+
+This calculates the connection for the physical kernel, before any
+dephasing. In the quaternionic chart \(Z=(1,q)^T/\sqrt{1+|q|^2}\) it is
+the imaginary-quaternion-valued potential
+\(\operatorname{Im}(\bar q\,dq)/(1+|q|^2)\). Direct differentiation
+gives
+
+\[
+F_K=\frac{d\bar q\wedge dq}{(1+|q|^2)^2}.
+\]
+
+In \(q=x_0+i x_1+j x_2+k x_3\) the three imaginary components of the
+numerator are twice \(dx_0\wedge dx_1-dx_2\wedge dx_3\) and its cyclic
+companions. Thus the curvature is trace-free and anti-self-dual for the
+stated orientation, also on the round sphere by conformal invariance.
+With imaginary quaternion units represented by anti-Hermitian two-by-two
+matrices with trace pairing \(-2\delta_{ij}\) one gets
+
+\[
+c_2(K_{\rm phys})[S^4]
+=\frac{1}{8\pi^2}\int_{\mathbb R^4}
+\frac{48\,d^4x}{(1+|x|^2)^4}=1.
+\]
+
+For a uniform bound, at each point take any nonzero four-row,
+four-column minor \(\Delta\). The neighbourhood where its absolute value
+exceeds half its value at the centre is open. Choose a finite subcover
+with centres \(p_l\) and corresponding minors \(\Delta_l\). The
+Frobenius norm is 6. The product of the three largest singular values is
+at most \(12^{3/2}\) by the arithmetic-geometric mean inequality. The
+norm of the fourth exterior power is the product of the four largest
+singular values and bounds every four-minor. Therefore
+
+\[
+\boxed{\displaystyle
+\sigma_4(C(q))\ \ge\
+\frac{\min_l|\Delta_l(C(p_l))|}{2\cdot12^{3/2}}>0
+\qquad (q\in S^4).}
+\]
+
+This is a construction-dependent bound. The free small times and cutoffs
+are not optimized, and no numerical conditioning constant is asserted.
+
+\subsection{Minimality}\label{minimality}
+
+For completeness, suppose there were an \(N\)-channel realization with
+\(N\le5\). Its image bundle \(E\) has rank \(N-2\) and
+\(c_2(E)=-c_2(K)\ne0\) by the kernel exact sequence. For every
+\(0\ne w\in K\), the real map \(X\mapsto (dP_K)_X w\) is injective.
+Otherwise the curvature formula \(F=P_K(dP_K)^2P_K\) makes
+\(\langle w,F(X,Y)w\rangle\) vanish for every \(Y\) and some nonzero
+\(X\). The BPST curvature just computed gives a nonzero imaginary
+multiple of a nonzero real anti-self-dual two-form on taking this
+expectation. Such a form is nondegenerate. Equivalently a unit spinor
+has a nonzero expectation in some imaginary quaternion direction.
+
+If two columns were proportional at a point, dephase the second to ones
+by multiplying rows by unit phases, and denote the matrix by \(M\). The
+first column then equals \(z\mathbf 1\) there and \(w=e_i-z e_j\) is in
+the kernel. Differentiate \(MP_K=0\) on this fixed vector. The
+derivative of the first column equals \(-M(dP_K)w\) and is injective on
+the real tangent four-space, since \((dP_K)w\) takes values in
+\(K^\perp\). But this derivative lies in
+\(i z\mathbb R^N\cap\operatorname{im} M\), of real dimension at most
+\(N-2\le3\) because \(iz\mathbb R^N\) is totally real. This
+contradiction proves pair independence. Two columns therefore split a
+trivial rank-two subbundle off \(E\), leaving a quotient of rank at most
+one with vanishing second Chern class. This contradicts \(c_2(E)\ne0\)
+and proves minimality.
+
+\section{9. Verification record}\label{verification-record}
+
+The only interval-assisted step in the existence argument is the
+exterior in Part I. Its full coverage and three transport certificates
+are given in the verification directory. The cap itself uses exact identities, local
+implicit inverses and smooth cutoffs. The optional SymPy calculation in
+the verification directory checks both algebraic seeds in §2. The proof does not depend
+on sampling a candidate matrix.
+
+\subsection{Reading the coverage test}\label{reading-the-coverage-test}
+
+The six charts per row of this table are the two anchor orders times the
+three affine charts for the real normal. Visits include internal
+subdivision nodes. The four decision columns count accepted leaves.
+
+\begingroup\small\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+Region & Visits & Mass & Curvature & Saddle & Root box \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lower plateau & 221,606 & 2,133 & 100,563 & 8,070 & 40 \\
+Transition & 1,327,080 & 187,548 & 428,933 & 47,062 & 0 \\
+Upper plateau & 232,630 & 2,147 & 104,723 & 9,394 & 54 \\
+\end{longtable}\endgroup
+
+The root-box leaves are inclusions in the three enclosures of Part I §2.
+Many leaves enter the same enclosure. No leaf of the transition requires
+this exception. Each of the 18 recursion trees is binary, so the total
+number of visits is twice the number of accepted leaves minus 18.
+
+For a direct correspondence between the source and the geometry, the
+four rows in the first test are the real and imaginary parts of the two
+complex angular pairings. Their cyclic four-column determinants have the
+alternating signs of a null cofactor. Ordering the coordinates
+cyclically after the deleted column gives precisely this sign. Squaring
+the real Fourier vector with nonconstant coefficients
+\((p,q,r,\bar q,\bar p)\) gives the mode-two coefficient
+\(p^2+2r\bar p+\bar q^2\) and mode-three coefficient \(4\Re(pq)\). The
+cross product therefore tests the actual collinearity condition. With
+the last physical angle fixed, the saddle determinant is the sum of the
+products of two normal entries times the squared complementary minors of
+the three angular constraint rows. The change from a mean-zero gauge
+adds constants to the tangent vectors and does not change this form,
+since the normal annihilates both constants and the angular tangents.
+
+\subsection{Reproduction and scope}\label{reproduction-and-scope}
+
+Run \texttt{bash verification/check.sh} from the repository root on a binary64
+system using the default rounding mode. The script compiles the C++ test
+with contraction disabled and executes all three Python verifiers. The
+successful run used GCC 14.2, Python 3.12, NumPy 2.3, SymPy 1.14 and
+mpmath 1.3. No random initial condition or trajectory file is needed.
+
+This is an existence proof. The smooth interpolation parameters are free
+within the strict neighbourhoods established in the argument. Different
+choices give different matrices with the same induced connection. The
+proof does not give a single preferred numerical matrix field or an
+optimised conditioning margin.
+
+
+\clearpage
+\section{III. Stronger topological minimality and non-tightness}
+\label{iii.-stronger-topological-minimality}
+
+This revision adds a purely topological lower bound, independent of
+the curvature argument in Part II. The argument was supplied by
+Stefan Welsh for review after the initial release. The existence
+construction, its hypotheses, and the finite verification record
+are unchanged.
+
+\subsection{Rectangular unit-modulus matrices}
+
+\textbf{Proposition.} Let \(C:S^4\to M_{M,N}(\mathbb C)\) be continuous,
+with all entries of modulus one and constant rank \(N-2\). If its
+rank-two kernel \(K\) has \(c_2(K)\ne 0\), then \(N\geq 6\) and
+\(M\geq N\).
+
+\textit{Proof of the column bound.} The kernel is a complex vector
+bundle by constant rank. The case \(N=2\) has a trivial kernel;
+otherwise normalize the first row by the diagonal unitary
+\[
+D=\operatorname{diag}(C_{11}^{-1},\ldots,C_{1N}^{-1}).
+\]
+The matrix \(\widetilde C=CD\) has first row \((1,\ldots,1)\).
+Its kernel \(\widetilde K=D^{-1}K\) is isomorphic to \(K\) and
+is a subbundle of the fixed hyperplane
+\[
+\mathcal H=\{x\in\mathbb C^N:\textstyle\sum_j x_j=0\}.
+\]
+Thus \(c_2(\widetilde K)=c_2(K)\). The orthogonal complement \(W\) of
+\(\widetilde K\) in the trivial bundle with fibre \(\mathcal H\)
+has complex rank \(N-3\). For \(N\leq4\), \(W\) has rank at most one
+(in the nonvacuous cases), so \(c_2(W)=0\), and all first Chern classes
+vanish on \(S^4\). By the Whitney product formula,
+\(c_2(\widetilde K)=0\), a contradiction.
+
+If \(N=5\), \(W\) has complex rank two and
+\(c_2(W)=-c_2(\widetilde K)\ne0\). Its real oriented Euler class is
+\(e(W_{\mathbb R})=c_2(W)\). Therefore the section
+\[
+q\longmapsto P_W(q)v,\qquad v=(4,-1,-1,-1,-1)^T\in\mathcal H
+\]
+must vanish at some \(q_0\in S^4\). At that point \(v\in\widetilde K\),
+so every row of \(\widetilde C(q_0)\) satisfies
+\[
+4\widetilde C_{i1}=\widetilde C_{i2}+\widetilde C_{i3}
+                  +\widetilde C_{i4}+\widetilde C_{i5}.
+\]
+After division by \(\widetilde C_{i1}\) the four numbers on the
+right are unit phases with sum \(4\). Equality in the triangle
+inequality forces all four to equal one. Every row is consequently
+a multiple of \((1,1,1,1,1)\), making the rank at most one rather
+than three. This contradiction proves \(N\geq6\).
+
+\textit{Proof of the row bound.} Write \(E=\operatorname{im} C\).
+The kernel and cokernel sequences give
+\[
+c(K)c(E)=1,\qquad c(E)c(\operatorname{coker} C)=1.
+\]
+If \(M\leq N-1\), the cokernel has rank \(M-(N-2)\leq1\)
+and is trivial (complex lines over \(S^4\) are trivial).
+It follows that \(c_2(E)=c_2(K)=0\). This part does not require
+unit-modulus entries. Hence \(M\geq N\). \(\square\)
+
+Together with Parts I--II, the proposition establishes minimality
+in both dimensions. Neither differentiability nor an anti-self-dual
+connection was needed in the lower bound. The differential argument
+in Part II is retained as a separate curvature-based proof.
+Continuity of \(C\), compactness of \(S^4\), and constant rank four
+also imply the strict uniform fourth-singular-value bound without
+an explicit numerical constant.
+
+\subsection{Tight phase rows are impossible}
+
+A separate necessary condition at every \(N\) follows directly
+from the Euler obstruction. Suppose that a continuous unit-modulus
+\(M\times N\) matrix of rank \(N-2\) with kernel \(K\) has tight rows
+on \(K^\perp\). Then
+\[
+ C^*C=\alpha P_{K^\perp},\qquad \alpha=\frac{MN}{N-2},
+\]
+where the second equality follows by taking traces. Each diagonal
+entry of \(C^*C\) is \(M\), so
+\[
+ (P_K)_{jj}=1-\frac{M}{\alpha}=\frac{2}{N}.
+\]
+Thus \(\|P_K e_j\|^2=2/N\) everywhere. Each projected coordinate
+vector is a nowhere-zero section of the real rank-four oriented
+bundle \(K_{\mathbb R}\), forcing
+\(c_2(K)=e(K_{\mathbb R})=0\). This contradicts nonzero charge.
+
+The rows in the proposed construction span \(K^\perp\), not \(K\).
+The equal-norm Parseval frame-field problem is adjacent but different.
+The work of Ballas, Karabatman, Needham and Shonkwiler concerns the
+Euler obstruction to equal-norm Parseval frame fields on vector
+bundles. Here the phase constraint and tightness together would
+force the forbidden nowhere-zero sections of \(K\). Non-tightness
+is therefore essential. The present construction imposes rank and
+unit-modulus entries, not tightness.
+
+\subsection{The embedding is horizontal and moving}
+
+The construction is not obtained by freezing a constant isometry
+from \(\mathbb C^4\) to \(\mathbb C^6\) and solving for its phase rows.
+Write \(F\) for the fixed normalized six-site Fourier isometry
+with modes \(2,3,4,5\) (denoted \(W\) in Part I). The physical
+isometry is
+\[
+ V(q)=D(q)F U(q),\qquad K(q)=V(q)H_q .
+\]
+Here \(D\) is a diagonal unitary and \(U\in U(4)\); along scalar
+control paths the equation
+\[
+ U'=-F^*D^*D'F U
+\]
+makes \(V^*dV=0\), including on the constant plateaux joining
+the controls. If \(Z\) is a local orthonormal Hopf frame, then
+\[
+ (VZ)^*d(VZ)=Z^*dZ+Z^*(V^*dV)Z=Z^*dZ.
+\]
+The induced connection is exactly the original Hopf connection,
+not merely a connection with the same second Chern class.
+The labels \(u_r\) in the dephased coordinates determine the rows
+by \(C_{r\ell}=\overline{D_{\ell\ell}(u_r)_\ell}\).
+Part I gives the exterior after the steering and saddle repairs;
+Part II gives the signed-fold gluing at all six coordinate holes.
+This is a constructive smooth, computer-assisted existence proof
+with free small parameters and smooth cutoffs, not a single
+elementary closed-form expression for \(C(q)\).
+
+\clearpage
+\section{Guide for reviewers}
+
+The theorem concerns the minimum number of channels under the
+unit-modulus constraint. The BPST connection and its charge are
+classical. The finite computations concern the choice of a moving
+embedding and the geometry of the phase rows.
+
+\subsection{Checks that can be performed separately}
+
+\textbf{Exterior singularities.} In Part I, verify the classification
+of equal projected tangent lines and the parameter count in §3. These
+are the steps that allow a generic perturbation to reduce the remaining
+noncoordinate failures to finitely many saddles. Check that the scalar
+response needed in §4 is available for the physical generators.
+
+\textbf{Certificate coverage.} Compare the Fourier rows and signed minors
+in \texttt{cover.cpp} with Part I, §§1--2. The 18 binary trees contain
+890,667 accepted leaves. The 94 leaves classified as root boxes are
+inclusions in three regions. The separate interval argument in
+\texttt{verify\_transports.py} checks the roots and their transports.
+
+\textbf{Coordinate repairs.} In Part II, §4, the divided differences
+must remain controlled for arbitrarily close omitted angles. In §§5--7,
+check that the same scalar field solves both branch equations, that
+every actual coordinate return is counted and that the original
+ordering of the six labels is restored on the joining collars.
+
+\textbf{Geometry and minimality.} Part II, §8 uses the physical
+embedding, including the diagonal phase factors. The lower bound on
+the fourth singular value follows from compactness and the rank proof.
+For minimality, Part III gives an independent topological proof;
+check the dephasing, Euler-class argument and equality in the
+triangle inequality. Part II retains the original curvature
+argument excluding proportional columns.
+
+\section{Selected background}
+
+The first two references concern the instanton and four-dimensional
+self-duality. The third gives the general setting for universal
+connections. The fourth covers interval methods; the fifth discusses
+the adjacent equal-norm Parseval frame problem. These references
+provide background for the tools used here. No historical priority
+claim for the six-channel question is made.
+
+{\small
+\begin{enumerate}
+\item A. A. Belavin, A. M. Polyakov, A. S. Schwartz and Yu. S. Tyupkin.
+\emph{Pseudoparticle solutions of the Yang--Mills equations}.
+Physics Letters B \textbf{59} (1975), 85--87.
+\href{https://doi.org/10.1016/0370-2693(75)90163-X}{\textcolor{accent}{doi:10.1016/0370-2693(75)90163-X}}.
+\item M. F. Atiyah, N. J. Hitchin and I. M. Singer.
+\emph{Self-duality in four-dimensional Riemannian geometry}.
+Proceedings of the Royal Society of London A \textbf{362} (1978), 425--461.
+\href{https://doi.org/10.1098/rspa.1978.0143}{\textcolor{accent}{doi:10.1098/rspa.1978.0143}}.
+\item M. S. Narasimhan and S. Ramanan.
+\emph{Existence of universal connections}.
+American Journal of Mathematics \textbf{83} (1961), 563--572.
+\href{https://doi.org/10.2307/2372896}{\textcolor{accent}{doi:10.2307/2372896}}.
+\item R. E. Moore, R. B. Kearfott and M. J. Cloud.
+\emph{Introduction to Interval Analysis}. SIAM (2009).
+\href{https://doi.org/10.1137/1.9780898717716}{\textcolor{accent}{doi:10.1137/1.9780898717716}}.
+\item S. A. Ballas, F. Karabatman, T. Needham and C. Shonkwiler.
+\emph{The equal norm Grassmannian: topology and applications to frame fields}.
+Preprint (28 October 2026), \href{https://arxiv.org/abs/2610.38669v1}{arXiv:2610.38669v1}.
+\end{enumerate}
+}
+
+\end{document}
+

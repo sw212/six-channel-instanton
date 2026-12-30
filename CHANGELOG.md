@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.5 — 30 December 2026
+
+- Added gap-free reference residual obstruction, sharpened rank-one comparator and local mesh rejection. No change to exact charge-one proof, no higher-charge construction or sharpness claim.
+
 ## v0.1.4 — 30 December 2026
 
 - Added a separate quantitative leakage and finite-mesh robustness companion for continuous five-column unit-phase families with nonzero second Chern class. The rank-three/four singular gap and reference-projector margins yield a sufficient rejection criterion.

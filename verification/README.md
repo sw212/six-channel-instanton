@@ -66,3 +66,7 @@ python3 verification/five_column_mesh.py
 python3 verification/five_column_sharpening.py
 ```
 Match `five-column-leakage-reference.log` , `five-column-mesh-reference.log` and `five-column-sharpening-reference.log`. These checks are finite local diagnostics; the analytical proof supplies global conclusions. The preceding verification entry points are unchanged.
+
+## v0.1.5 gap-free reference residual
+
+Run `python3 verification/five_column_gap_free.py` (NumPy). Compare `five-column-gap-free-reference.log`. These are local diagnostics, not a globally simulated nontrivial reference.

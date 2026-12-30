@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.4 · 30 December 2026**
+**Stefan Welsh · Research collection v0.1.5 · 30 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,12 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.5: gap-free reference residual obstruction
+
+[Companion PDF](paper/Gap-Free-Five-Column-Rejection-v0.1.5.pdf) · [LaTeX](paper/Gap-Free-Five-Column-Rejection-v0.1.5.tex) · [Markdown](paper/Gap-Free-Five-Column-Rejection-v0.1.5.md) · [Verification](verification/five_column_gap_free.py).
+
+For any continuous rank-two reference projector Q with nonzero second Chern class, not necessarily a singular subspace, the residual sup ||CQ|| obeys the five-column leakage lower bound without a singular-gap assumption. An improved rank-one comparator strengthens the bound further: writing m=inf σ₃, the residual is at least m²/√(20(M−1)(M−2m²/5)+m⁴/5). Local certified mesh rejection uses the sum of squared nonleading singular values, even when a global spectral gap is absent. This is a sufficient rejection criterion, not a feasibility certificate or global sharpness claim. Independent AI audit and local diagnostics passed. Earlier charge-one and companion manuscripts unchanged.
 
 ## Revision v0.1.4: quantitative five-column robustness
 

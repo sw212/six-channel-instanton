@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.8 — 30 December 2026
+
+- Added variable residual minimax under a continuous spectral flag and conformally optimized charge-two peak curvature. Earlier immutable manuscripts unchanged.
+
 ## v0.1.7 — 30 December 2026
 
 - Added charged-plane incidence, exact constant five-column minimax, and separate conditional charge-two two-bubble energy/gradient bounds, including the exact centre inequality. Earlier immutable manuscripts unchanged.

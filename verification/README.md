@@ -78,3 +78,7 @@ Run `python3 verification/five_column_compression.py` and `python3 verification/
 ## v0.1.7 incidence and two-bubble companions
 
 Run `python3 verification/five_column_incidence.py` and `python3 verification/two_bubble_gradient.py` (NumPy, SymPy). Compare with corresponding reference logs. These finite diagnostics check the formulas and do not certify a higher-charge phase realization.
+
+## v0.1.8 variable minimax and conformal peak companions
+
+Run `python3 verification/variable_minimax.py` and `python3 verification/conformal_peak.py` (NumPy, SymPy). Compare with corresponding reference logs. No higher-charge phase realization is certified by finite diagnostics.

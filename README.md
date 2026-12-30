@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research draft v0.1.2 · 29 December 2026**
+**Stefan Welsh · Research collection v0.1.3 · 30 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,14 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.3: higher-charge companion
+
+[Curvature rank and conformal moduli of charge-two instantons (PDF)](paper/Charge-Two-Instanton-Geometry-v0.1.3.pdf) · [LaTeX](paper/Charge-Two-Instanton-Geometry-v0.1.3.tex) · [Markdown](paper/Charge-Two-Instanton-Geometry-v0.1.3.md) · [Finite checks](verification/charge_two.py) · [Reference output](verification/charge-two-reference.log).
+
+The companion develops the topological six-channel width bound at all nonzero charges, ASD pullback rigidity and concentrating almost-ASD sequences. It gives a curvature-rank obstruction and, for every smooth charge-two SU(2) ASD instanton on the round sphere, an exact rank-one sphere, excess Euler bundle, restricted holonomy and a gauge-conformal label using Witten's two-vortex reduction. The unframed ambient class is determined by the restriction's invariant $r$; the normalized vortex pair is $\pm a$ with $a^2/(1+a^4)=2r/(3-4r^2)$.
+
+These are connection-level tests, **not an exact six-channel realization for charge two**. The charge-one v0.1.2 manuscript and its original verification remain unchanged. The new companion's independent finite checks are reproduced with `python3 verification/charge_two.py` (NumPy and SymPy). The global arguments rely on the cited classical results and analytic proofs; independent human peer review is pending.
 
 ## Revision v0.1.2: a lower bound on worst-point conditioning
 
@@ -72,4 +80,4 @@ To report a gap, please identify the version, section and equation or code line,
 
 ## Citation
 
-Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.2, 29 December 2026. For the conditioning bound cite [v0.1.2](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.2); the topological minimality proof first appeared in [v0.1.1](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).
+Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.2, 29 December 2026. Cite the higher-charge companion separately: Welsh, Stefan. *Curvature rank and conformal moduli of charge-two instantons*. Research draft v0.1.3, 30 December 2026. [Immutable release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.3). For the conditioning bound cite [v0.1.2](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.2); the topological minimality proof first appeared in [v0.1.1](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).

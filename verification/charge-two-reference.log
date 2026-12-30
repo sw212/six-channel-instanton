@@ -1,0 +1,14 @@
+singular-frame elimination: 2 PASS
+decomposable area: 200 PASS
+annular radial derivative: 1 PASS
+ADHM covariance: 800 PASS
+unequal-scale rank-one sphere: 150 PASS
+equal-scale exception: 7 PASS
+unit clutching rank-one points: 4 PASS
+excess Euler zeros: 160 PASS
+normal determinant cone: 640 PASS
+latitude transport: 30 PASS
+Yang-Mills flow identity: 1 PASS
+Blaschke derivative: 2 PASS
+vortex midpoint separation: 200 PASS
+Total: 2197 finite checks passed.

@@ -1,11 +1,20 @@
 cff-version: "1.2.0"
 message: "Please cite the versioned research draft when referring to the proposed result or its verification code."
 title: "Six channels realize the charge-one instanton"
-version: "0.1.2"
+version: "0.1.3"
 authors:
   - family-names: "Welsh"
     given-names: "Stefan"
 repository-code: "https://github.com/sw212/six-channel-instanton"
+references:
+  - type: generic
+    title: "Curvature rank and conformal moduli of charge-two instantons"
+    authors:
+      - family-names: "Welsh"
+        given-names: "Stefan"
+    year: 2026
+    version: "0.1.3"
+    url: "https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.3"
 preferred-citation:
   type: generic
   title: "Six channels realize the charge-one instanton"

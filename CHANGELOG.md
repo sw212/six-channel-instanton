@@ -1,5 +1,10 @@
 # Revision history
 
+## v0.1.3 — 30 December 2026
+
+- Added a separate 20-page higher-charge companion. It derives topological width sharpness, pullback rigidity and bubbling, corank-two obstruction, the exact charge-two rank-one sphere and its excess Euler bundle, holonomy, and the complete unframed gauge-conformal invariant via the two-vortex midpoint.
+- Added reproducible finite checks (2,197 checks) and citation metadata. No charge-two phase realization or impossibility theorem is claimed. Original charge-one proof, PDF and all earlier immutable releases are unchanged.
+
 ## v0.1.2 — 29 December 2026
 
 - Added a worst-point lower bound on the positive-spectrum condition number for continuous rectangular phase matrices with rank-two kernel and nonzero second Chern class: $\sqrt{(N-1)/(N-3)}$, hence $\sqrt{5/3}$ at six columns.

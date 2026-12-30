@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.5 · 30 December 2026**
+**Stefan Welsh · Research collection v0.1.6 · 30 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,12 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.6: two-vector compression and gauge-invariant derivative budgets
+
+[Companion PDF](paper/Five-Column-Compression-and-Plaquette-Budget-v0.1.6.pdf) · [LaTeX](paper/Five-Column-Compression-and-Plaquette-Budget-v0.1.6.tex) · [Markdown](paper/Five-Column-Compression-and-Plaquette-Budget-v0.1.6.md) · [Compression checks](verification/five_column_compression.py) · [Derivative and plaquette checks](verification/phase_derivative_budget.py).
+
+Part I strengthens the gap-free residual exclusion via exact two-vector row-average compression. Part II bounds the topological charge by a gauge-invariant centered four-volume of phase gradients divided by the singular gap to the fourth power. In particular |k| ≤ 4 sup(L°/g)^4. The fourth-root growth order is attainable topologically via smooth degree pullbacks, not asserted for higher-charge ASD connections. Neither part claims a globally sharp constant, and column rephasing need not preserve the induced connection. Independent AI audits and numerical diagnostics passed; earlier manuscripts unchanged.
 
 ## Revision v0.1.5: gap-free reference residual obstruction
 

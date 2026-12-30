@@ -70,3 +70,7 @@ Match `five-column-leakage-reference.log` , `five-column-mesh-reference.log` and
 ## v0.1.5 gap-free reference residual
 
 Run `python3 verification/five_column_gap_free.py` (NumPy). Compare `five-column-gap-free-reference.log`. These are local diagnostics, not a globally simulated nontrivial reference.
+
+## v0.1.6 compression and derivative companions
+
+Run `python3 verification/five_column_compression.py` and `python3 verification/phase_derivative_budget.py` (NumPy). Match the respective hyphenated reference logs. These finite checks do not certify the global topology of a numerical instanton.

@@ -1,5 +1,10 @@
 # Revision history
 
+## v0.1.6 — 30 December 2026
+
+- Added two-vector compression for gap-free five-column rejection and a separate gauge-invariant centered plaquette gradient budget for topological charge. Matching exponent only in the topological category.
+- Added independent finite diagnostics; prior immutable manuscripts unchanged.
+
 ## v0.1.5 — 30 December 2026
 
 - Added gap-free reference residual obstruction, sharpened rank-one comparator and local mesh rejection. No change to exact charge-one proof, no higher-charge construction or sharpness claim.

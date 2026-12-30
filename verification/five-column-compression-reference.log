@@ -1,0 +1,4 @@
+2997 two-vector singular-value comparisons (floating point), monotonicity and intermediate-bound tests.
+960 random dephased phase matrices and minimized lifts; 829 subthreshold fixed-lift residuals.
+468 exact rational compression polynomials and discriminants; the repeated-root endpoint M=5, q=0 is included.
+185 randomly rephased row-anchor/coordinate two-plane restrictions; all satisfy the spectral lower bound.

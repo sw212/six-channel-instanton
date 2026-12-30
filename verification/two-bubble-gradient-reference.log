@@ -1,0 +1,4 @@
+two symbolic identities: exact radial bi-Laplacian density and enclosed energy fraction
+exact one-centre density checks: 96
+exact rational two-centre near-core comparisons: 72 all relative errors < 1/100000
+row-rephasing preserves the Gram matrix; a column rephasing need not

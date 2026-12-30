@@ -74,3 +74,7 @@ Run `python3 verification/five_column_gap_free.py` (NumPy). Compare `five-column
 ## v0.1.6 compression and derivative companions
 
 Run `python3 verification/five_column_compression.py` and `python3 verification/phase_derivative_budget.py` (NumPy). Match the respective hyphenated reference logs. These finite checks do not certify the global topology of a numerical instanton.
+
+## v0.1.7 incidence and two-bubble companions
+
+Run `python3 verification/five_column_incidence.py` and `python3 verification/two_bubble_gradient.py` (NumPy, SymPy). Compare with corresponding reference logs. These finite diagnostics check the formulas and do not certify a higher-charge phase realization.

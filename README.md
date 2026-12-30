@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.6 · 30 December 2026**
+**Stefan Welsh · Research collection v0.1.7 · 30 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,12 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.7: charged-plane incidence and two-bubble phase gradients
+
+[Companion PDF](paper/Five-Column-Incidence-and-Two-Bubble-Gradient-v0.1.7.pdf) · [LaTeX](paper/Five-Column-Incidence-and-Two-Bubble-Gradient-v0.1.7.tex) · [Markdown](paper/Five-Column-Incidence-and-Two-Bubble-Gradient-v0.1.7.md) · [Incidence checks](verification/five_column_incidence.py) · [Core checks](verification/two_bubble_gradient.py).
+
+Part I determines the exact constant five-column residual minimax for every nonzero reference charge, and gives the signed charged-plane contact count and a spectral-cutoff criterion. Part II gives conditional separate energy and gradient budgets at both fixed charge-two 't Hooft cores if the actual ASD connection is realized by phase matrices: at each centre, ℓ L/g ≥ √2 √(1+ℓ²/4). These are not a higher-charge phase construction. All earlier manuscripts and the charge-one theorem are unchanged.
 
 ## Revision v0.1.6: two-vector compression and gauge-invariant derivative budgets
 

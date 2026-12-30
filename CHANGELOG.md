@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.7 — 30 December 2026
+
+- Added charged-plane incidence, exact constant five-column minimax, and separate conditional charge-two two-bubble energy/gradient bounds, including the exact centre inequality. Earlier immutable manuscripts unchanged.
+
 ## v0.1.6 — 30 December 2026
 
 - Added two-vector compression for gap-free five-column rejection and a separate gauge-invariant centered plaquette gradient budget for topological charge. Matching exponent only in the topological category.

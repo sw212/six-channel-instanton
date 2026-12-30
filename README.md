@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.8 · 30 December 2026**
+**Stefan Welsh · Research collection v0.1.9 · 30 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,12 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.9: phase-only minimax attainment
+
+[Companion PDF](paper/Phase-Only-Minimax-Attainment-v0.1.9.pdf) · [LaTeX](paper/Phase-Only-Minimax-Attainment-v0.1.9.tex) · [Markdown](paper/Phase-Only-Minimax-Attainment-v0.1.9.md) · [Checks](verification/phase_attainment.py).
+
+The variable five-column residual minimax has attainment away from equality of the two thresholds. An explicit rectangular unit-entry phase matrix gives nonattainment at equality for nonzero reference charge. This is a residual theorem, not a new ASD or small-row phase construction. Earlier manuscripts unchanged.
 
 ## Revision v0.1.8: variable residual minimax and conformal peak
 

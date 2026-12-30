@@ -82,3 +82,7 @@ Run `python3 verification/five_column_incidence.py` and `python3 verification/tw
 ## v0.1.8 variable minimax and conformal peak companions
 
 Run `python3 verification/variable_minimax.py` and `python3 verification/conformal_peak.py` (NumPy, SymPy). Compare with corresponding reference logs. No higher-charge phase realization is certified by finite diagnostics.
+
+## v0.1.9 phase-only minimax attainment companion
+
+Run `python3 verification/phase_attainment.py` and match the reference log. Finite checks do not constitute a higher-charge ASD realization.

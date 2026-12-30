@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.9 — 30 December 2026
+
+- Added phase-only five-column minimax attainment and an explicit rectangular nonattainment example. Earlier immutable manuscripts unchanged.
+
 ## v0.1.8 — 30 December 2026
 
 - Added variable residual minimax under a continuous spectral flag and conformally optimized charge-two peak curvature. Earlier immutable manuscripts unchanged.

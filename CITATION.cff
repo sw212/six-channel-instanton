@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
 message: "Please cite the versioned research draft when referring to the proposed result or its verification code."
 title: "Six channels realize the charge-one instanton"
-version: "0.1.8"
+version: "0.1.9"
 authors:
   - family-names: "Welsh"
     given-names: "Stefan"
@@ -55,6 +55,14 @@ references:
     year: 2026
     version: "0.1.8"
     url: "https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.8"
+  - type: generic
+    title: "Phase-only five-column minimax attainment and nonattainment"
+    authors:
+      - family-names: "Welsh"
+        given-names: "Stefan"
+    year: 2026
+    version: "0.1.9"
+    url: "https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.9"
 preferred-citation:
   type: generic
   title: "Six channels realize the charge-one instanton"

@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.3 · 30 December 2026**
+**Stefan Welsh · Research collection v0.1.4 · 30 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,14 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.4: quantitative five-column robustness
+
+[Companion PDF](paper/Five-Column-Phase-Robustness-v0.1.4.pdf) · [LaTeX](paper/Five-Column-Phase-Robustness-v0.1.4.tex) · [Markdown](paper/Five-Column-Phase-Robustness-v0.1.4.md) · [Leakage checks](verification/five_column_leakage.py) · [Mesh checks](verification/five_column_mesh.py).
+
+For continuous unit-phase matrices with five columns, M≥3 rows and a globally gapped bottom-two right singular bundle with nonzero second Chern class, putting m = inf σ₃, the supremum of σ₄ is bounded below by m²/√(20M(M−1)+m⁴/5), hence by 3m²/(√185 M). In the small-leakage regime there must be at least three distinct near-rank-one contact points. [Sharpening checks](verification/five_column_sharpening.py). A finite-mesh criterion certifies the bundle class via residuals against a specified nontrivial reference projector and verified covering, Lipschitz and sample-error margins, without numerical Chern integration.
+
+The companion is an independently AI-audited analytical extension of minimality. The numerical checks are local diagnostics, not global fits. No global sharpness or higher-charge six-channel construction is claimed. Existing manuscripts and their certificates are unchanged.
 
 ## Revision v0.1.3: higher-charge companion
 
@@ -80,4 +88,4 @@ To report a gap, please identify the version, section and equation or code line,
 
 ## Citation
 
-Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.2, 29 December 2026. Cite the higher-charge companion separately: Welsh, Stefan. *Curvature rank and conformal moduli of charge-two instantons*. Research draft v0.1.3, 30 December 2026. [Immutable release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.3). For the conditioning bound cite [v0.1.2](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.2); the topological minimality proof first appeared in [v0.1.1](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).
+Welsh, Stefan. *Six channels realize the charge-one instanton*. Research draft v0.1.2, 29 December 2026. Cite the higher-charge companion separately: Welsh, Stefan. *Curvature rank and conformal moduli of charge-two instantons*. Research draft v0.1.3, 30 December 2026. [Immutable release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.3). For the conditioning bound cite [v0.1.2](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.2); the topological minimality proof first appeared in [v0.1.1](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.1). For the robustness companion cite Welsh, Stefan. *Quantitative robustness of the five-column phase obstruction*. Research draft v0.1.4, 30 December 2026. [Immutable release](https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.4). For the initial public proof and immutable verification archive, cite [v0.1.0](https://github.com/sw212/six-channel-instanton/tree/v0.1.0).

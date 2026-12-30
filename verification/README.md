@@ -56,3 +56,13 @@ printf 'Rebuilt paper in %s\n' "$output"
 ```
 
 Headers, footers, references and bookmarks are included in the TeX source. Timestamps, PDF identifiers and TeX versions can change the binary output. The checksums refer to the distributed files.
+
+## v0.1.4 five-column robustness companion
+
+Run from the repository root with Python 3 and NumPy:
+```bash
+python3 verification/five_column_leakage.py
+python3 verification/five_column_mesh.py
+python3 verification/five_column_sharpening.py
+```
+Match `five-column-leakage-reference.log` , `five-column-mesh-reference.log` and `five-column-sharpening-reference.log`. These checks are finite local diagnostics; the analytical proof supplies global conclusions. The preceding verification entry points are unchanged.

@@ -1,0 +1,13 @@
+exact dephased oblique projection and first-row cancellation: 630
+exact norm bound along oblique projection: 630
+exact anchored Frobenius identity; no loss from absent first row: 630
+orthogonal decomposition of the lifted simplex vector: 630
+simplex independence via integer Gram determinant: 10
+inversion of improved nonlinear contact bound: 2672
+trace reduction and domination of old uniform constant: 2672
+actual reference motion and sample error in residual bound: 112
+residual angle and invertible cross projection with moving reference: 108
+Gram bound including rectangular padding and perturbed input: 112
+actual principal-angle perturbation compared with Gram resolvent bound: 112
+Total: 8318
+Finite identities and local diagnostics only; no global fit tested.

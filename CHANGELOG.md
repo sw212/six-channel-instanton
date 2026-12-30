@@ -1,5 +1,10 @@
 # Revision history
 
+## v0.1.4 — 30 December 2026
+
+- Added a separate quantitative leakage and finite-mesh robustness companion for continuous five-column unit-phase families with nonzero second Chern class. The rank-three/four singular gap and reference-projector margins yield a sufficient rejection criterion.
+- Added deterministic phase-defect and mesh perturbation diagnostics and citation metadata. No global sharpness or higher-charge phase realization is asserted; prior manuscripts and immutable releases are unchanged.
+
 ## v0.1.3 — 30 December 2026
 
 - Added a separate 20-page higher-charge companion. It derives topological width sharpness, pullback rigidity and bubbling, corank-two obstruction, the exact charge-two rank-one sphere and its excess Euler bundle, holonomy, and the complete unframed gauge-conformal invariant via the two-vortex midpoint.

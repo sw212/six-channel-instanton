@@ -1,0 +1,4 @@
+500 deterministic rectangular phase-matrix fixtures
+500 direct residual gap and projection bounds
+500 Gram gap and projector perturbation bounds
+Local numerical diagnostics only; global conclusion follows from the proved covering and bundle argument.

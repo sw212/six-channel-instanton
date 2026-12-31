@@ -1,0 +1,192 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=.82in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{06V-XXVI. Thin contacts cannot carry a nonzero comparison
+charge with one negative
+direction}\label{v-xxvi.-thin-contacts-cannot-carry-a-nonzero-comparison-charge-with-one-negative-direction}
+
+\textbf{Audited mathematical addendum; not human peer reviewed.} On the
+fixed-flag signature model of the preceding
+\href{https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.12}{sphere-contact
+companion}, the dimension of its smooth contact is sharp: a contact
+contained in a finite union of closed smooth submanifolds of real
+codimension at least three permits only zero comparison charge to
+attain. XXV's smooth equatorial two-sphere admits all charges for one
+fixed full-rank square phase observation. The negative line alone
+therefore does not settle the comparison problem; the dimension of the
+weak-positive contact matters.
+
+\subsection{Statement and reduction}\label{statement-and-reduction}
+
+In fixed coordinates \((h,p,a,b,n)\) on the trivial complex five-bundle
+over \(S^4\), suppose the Hermitian threshold difference is diagonal
+with entries \((H,f,0,0,-N)\), where \(H,N\) are positive continuous
+functions and \(f\ge0\) is continuous. Assume \(F=f^{-1}(0)\) is
+contained in a finite union \(Y\) of closed smooth embedded submanifolds
+of real dimension at most one. For any continuous rank-two complex
+subbundle \(K\) on which this difference is nonpositive pointwise,
+\(c_2(K)=0\). The constant \((a,b)\)-plane has zero charge and attains
+exactly zero difference. A phase synthesis is not needed for the
+obstruction. The positive/negative lines and null two-plane here are
+globally fixed; this does not claim a theorem for arbitrary changing
+spectral multiplicities.
+
+Drop the strictly positive coordinate \(h\) by orthogonal projection.
+This is injective on \(K\), since a nonzero vector in the \(h\)-axis
+would be strictly positive. Its continuous image is a rank-two subbundle
+in the fixed four-bundle \((p,a,b,n)\), isomorphic to \(K\), and the
+reduced inequality is still nonpositive. Denote this image again by
+\(K\). Denote the complex coordinate functionals \(p|_K,n|_K\) by
+\(P,D\). Away from \(F\), \(f|P(v)|^2\le N|D(v)|^2\); hence
+\(P\wedge D=0\). Density gives the same exterior-product identity
+everywhere, including where one functional vanishes. Projection of \(K\)
+to \(W=\langle a,b,n\rangle\) loses rank exactly at the compact set
+\(E=\{y:p\in K_y\}\) (here \(p\) in the set expression denotes the unit
+coordinate vector). All these points lie in \(F\), and there \(P\ne0\).
+
+\subsection{Removing the phase zeros without changing the comparison
+bundle's
+topology}\label{removing-the-phase-zeros-without-changing-the-comparison-bundles-topology}
+
+If \(E\) is empty, the projection to \(W\) already proves the result.
+Otherwise put \(U=\{P\ne0\}\), an open neighborhood of \(E\). There
+\(D=\beta P\) for a continuous complex function \(\beta\) (evaluate on
+the normalized Riesz dual of \(P\), with normalization chosen to give
+\(P(v)=1\)). Its zero set \(Z\) is relatively closed in \(U\) and
+contained in \(F\) by the strict inequality off \(F\).
+
+Here is the elementary approximation principle needed: on an open subset
+\(U\) of a smooth four-manifold, if the zero set \(Z\) of a complex
+continuous function is contained in a finite union of closed smooth
+embedded submanifolds \(Y\) of dimension at most one, then for every
+\(\epsilon>0\) the function admits a nowhere-zero continuous
+approximation within \(4\epsilon\) on \(U\), coinciding with it where
+its modulus is at least \(2\epsilon\). To see this, inclusion
+\(U\setminus Z\to U\) induces a bijection on path components and an
+isomorphism on fundamental groups. Paths and loops may be moved off all
+of \(Y\) in \(U\) by relative general position, because their dimension
+is one. For injectivity, first perturb the boundary loop inside the open
+set \(U\setminus Z\) to avoid \(Y\), then perturb its filling disk in
+\(U\) relative to the boundary to miss \(Y\), since \(2+1<4\). Use
+basepoints off \(Y\) in each component; points of \(Y\setminus Z\) can
+first be joined to that complement in a small ball contained in
+\(U\setminus Z\). Finite simultaneous transversality suffices even if
+the listed submanifolds intersect. No regularity of \(Z\) itself is
+used.
+
+It follows that the phase \(\beta/|\beta|\) on \(U\setminus Z\) has the
+same winding homomorphism as the restriction of some continuous
+\(\gamma:U\to S^1\). Indeed \(S^1\) is \(K(\mathbb Z,1)\) and open
+manifolds have CW homotopy type, so classes of maps to \(S^1\)
+correspond to homomorphisms from the fundamental group to \(\mathbb Z\)
+on each component. The quotient of the two phase maps has trivial
+winding, so it lifts to a continuous real \(u\) (i.e.,
+\(\beta/|\beta|=\gamma e^{iu}\)). With \(\chi=0\) on \([0,1]\),
+\(\chi=1\) on \([2,\infty)\), define \[
+ \widehat\beta=\gamma\max(|\beta|,\epsilon)\exp(i\chi(|\beta|/\epsilon)u)
+\] off \(Z\), and \(\widehat\beta=\epsilon\gamma\) near \(Z\) when
+\(|\beta|\le\epsilon\). This is continuous, nowhere zero, agrees with
+\(\beta\) where asserted, and the error is at most \(4\epsilon\). It
+does not require that the real lift remain bounded near \(Z\).
+
+Take open \(V\) containing \(E\) with closure compact in \(U\), and a
+cutoff \(\lambda\) supported in \(U\), identically one on \(V\). In
+ambient coordinates use the invertible shear \[
+ (p',a',b',n')\longmapsto (p',a',b',n'+\lambda(\widehat\beta-\beta)p'),
+\] extended by the identity away from the support of \(\lambda\). On
+\(V\) every vector of the transformed bundle has \(n'=\widehat\beta p'\)
+in the new coordinates: if \(p'\ne0\) its negative coordinate cannot
+vanish. Thus the transformed bundle projects injectively into \(W\) on
+\(V\). On the compact complement of \(V\), the old restricted projection
+has a strictly positive minimum singular value \(c\). Each unit vector
+of the original bundle changes by at most \(4\epsilon\) in ambient norm.
+Choosing \(4\epsilon<c\) keeps the new projection injective there too.
+The shear need not preserve the residual inequality: its sole role is to
+exhibit a bundle isomorphism into \(W\), which suffices for the
+obstruction. The line complement inside the trivial rank-three \(W\) has
+\(c_1=0\) on \(S^4\), and the Whitney formula now forces \(c_2(K)=0\).
+
+\subsection{Scope and reproducibility}\label{scope-and-reproducibility}
+
+This proves a necessary dimensional condition for a nonzero charge under
+the specified fixed flag; it does not classify all surface contacts,
+supply an ASD connection, or treat wild closed sets outside the stated
+containment. For the relative general-position argument, approximate
+paths, boundary loops and their homotopies inside the indicated open
+sets, fixing basepoints off \(Y\). Compact parameter images stay inside
+those open sets under sufficiently small perturbations. The final
+positive singular-value bound is on the original planes before the
+shear, so no uniform estimate for a subsequently chosen frame is
+required. Finite checks illustrate desingularization on winding charts
+and independently verify injectivity by Gram determinants in varying
+frames; they do not replace the topological argument. Sources for the
+standard topology:
+\href{https://web.math.ucsb.edu/~bigelow/books/guillemin_pollack.pdf}{Guillemin
+and Pollack, Differential Topology, Ch. 2}, and
+\href{https://pi.math.cornell.edu/~hatcher/AT/ATch1.pdf}{Hatcher,
+Algebraic Topology, Prop. 1B.9 and the covering lifting criterion}.
+
+\textbf{Next.} What surface contacts can actually carry charge? For an
+embedded surface, the obstruction to the same small-shear repair is the
+winding of \(\beta/|\beta|\) around meridians of its zero set, not the
+area of that set. Determine whether a transverse meridional class paired
+with the degree of the surviving null line on the contact gives an exact
+localization formula for \(c_2(K)\).
+
+\end{document}

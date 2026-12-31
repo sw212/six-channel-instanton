@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.12 · 31 December 2026**
+**Stefan Welsh · Research collection v0.1.13 · 31 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,12 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.13: thin contact obstruction
+           
+[Companion PDF](paper/Phase-Only-Thin-Contact-Obstruction-v0.1.13.pdf) · [LaTeX](paper/Phase-Only-Thin-Contact-Obstruction-v0.1.13.tex) · [Markdown](paper/Phase-Only-Thin-Contact-Obstruction-v0.1.13.md) · [Checks](verification/phase_thin_contact_obstruction.py).
+
+For a fixed-axis index-one signature, a contact set contained in finitely many closed smooth embedded submanifolds of dimension at most one forces every continuous optimal comparison bundle to have zero second Chern class. The two-sphere construction of v0.1.12 attains every charge in this model. This is a comparison-bundle result, not an ASD construction. Earlier manuscripts unchanged.
 
 ## Revision v0.1.12: index-one two-sphere contacts
            

@@ -98,3 +98,7 @@ Run `python3 verification/phase_psd_contacts.py` and match the reference log. Th
 ## v0.1.12 phase-only index-one contact companion
 
 Run `python3 verification/phase_index_one_contacts.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.
+
+## v0.1.13 phase-only thin contact companion
+
+Run `python3 verification/phase_thin_contact_obstruction.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.

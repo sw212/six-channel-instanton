@@ -1,0 +1,32 @@
+fixed p 0.24: final two-term remainder/k^4 = 0.000015
+fixed p 0.25: final two-term remainder/k^4 = 0.000016
+fixed p 0.42: final two-term remainder/k^4 = 0.000063
+fixed p 0.50: final two-term remainder/k^4 = 0.000255
+fixed p 0.54: final two-term remainder/k^4 = 0.000812
+fixed p 0.61: final two-term remainder/k^4 = 0.011598
+fixed p 0.67: final two-term remainder/k^4 = 0.157135
+eta -1.40: exact singular subtraction, final remainder/k^4 = 0.000146
+eta -0.30: exact singular subtraction, final remainder/k^4 = 0.000224
+eta 0.00: exact singular subtraction, final remainder/k^4 = 0.000255
+eta 0.30: exact singular subtraction, final remainder/k^4 = 0.000292
+eta 1.40: exact singular subtraction, final remainder/k^4 = 0.000506
+36 physical corrected-center comparisons across fixed and moving powers; optimization justified analytically.
+36 independent singular-integral evaluations, including both removable powers and near-critical detuning.
+lambda 0.045, c 0.32: 50 extended-rapidity losing boosts.
+lambda 0.045, c 0.77: 50 extended-rapidity losing boosts.
+lambda 0.020, c 0.32: 50 extended-rapidity losing boosts.
+lambda 0.020, c 0.77: 50 extended-rapidity losing boosts.
+Full-density axial/mixed/transverse checks, including beyond two log-radius scales. Diagnostic samples, not exhaustive optimization.
+c 0.32: last positive-maximizer location error 0.000000 (zero for balanced case)
+c 0.48: last positive-maximizer location error 0.000000 (zero for balanced case)
+c 0.56: last positive-maximizer location error 0.000950 (zero for balanced case)
+c 0.72: last positive-maximizer location error 0.000962 (zero for balanced case)
+c 1.25: last positive-maximizer location error 0.001653 (zero for balanced case)
+lambda=2^-4: threshold residual 2.29970011, normalized derivative -7.15504608, numerator finite part -0.01161093, denominator coefficient -0.08300908
+lambda=2^-5: threshold residual 2.40042873, normalized derivative -7.67896842, numerator finite part -0.01266283, denominator coefficient -0.08325203
+lambda=2^-6: threshold residual 2.43957377, normalized derivative -7.88657698, numerator finite part -0.01305351, denominator coefficient -0.08331299
+lambda=2^-7: threshold residual 2.45348095, normalized derivative -7.96193750, numerator finite part -0.01318299, denominator coefficient -0.08332825
+lambda=2^-8: threshold residual 2.45812939, normalized derivative -7.98770512, numerator finite part -0.01322329, denominator coefficient -0.08333206
+lambda=2^-9: threshold residual 2.45961815, normalized derivative -7.99614344, numerator finite part -0.01323536, denominator coefficient -0.08333302
+lambda=2^-10: threshold residual 2.46008030, normalized derivative -7.99881815, numerator finite part -0.01323887, denominator coefficient -0.08333325
+Seven exact-density root and covariance solves at two independent quadrature orders; root, derivative, and both mass integrals checked separately.

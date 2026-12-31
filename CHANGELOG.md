@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.23 — 31 December 2026
+
+- Added the moving half-power crossover, global fine-scale optimizer theorem and finite-core threshold correction. Earlier immutable manuscripts unchanged.
+
 ## v0.1.22 — 31 December 2026
 
 - Added optimized critical and subcritical fractional moment expansions and the local symmetry-breaking theorem. Earlier immutable manuscripts unchanged.

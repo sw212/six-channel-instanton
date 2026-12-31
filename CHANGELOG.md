@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.11 — 31 December 2026
+
+- Added the exact positive-semidefinite contact criterion and square phase synthesis. Earlier immutable manuscripts unchanged.
+
 ## v0.1.10 — 31 December 2026
 
 - Added sharp row counts for phase-only five-column charged residual nonattainment. Earlier immutable manuscripts unchanged.

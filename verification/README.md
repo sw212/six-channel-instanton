@@ -90,3 +90,7 @@ Run `python3 verification/phase_attainment.py` and match the reference log. Fini
 ## v0.1.10 phase-only row threshold companion
 
 Run `python3 verification/phase_row_thresholds.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.
+
+## v0.1.11 phase-only PSD contact criterion companion
+
+Run `python3 verification/phase_psd_contacts.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.

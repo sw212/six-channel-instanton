@@ -1,0 +1,96 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{06V-XXIV. Exact positive-semidefinite contact criterion for charged minimax attainment}\label{v-xxiv.-exact-positive-semidefinite-contact-criterion-for-charged-minimax-attainment}
+
+\textbf{Audited research companion; not human peer-reviewed.} Order the five singular values from largest to smallest. A comparison bundle is a continuous complex two-plane field \(K\) over \(S^4\); its residual is the supremum of the restricted operator norm of \(C\) on \(K\), and its charge is its second Chern number. In the five-column charged comparison problem of 06V-XX/XXII/XXIII, suppose the continuous Gram field \(G=C^*C\) has the continuous extremal two-plane flag \(B,L\) (bottom, top), and \(m=\max\sigma_4=t=\min\sigma_2\). Suppose in addition \(G(y)\ge t^2I\) everywhere: \textbf{no direction, at any point, has strict downward slack}. Define the closed set \(F=\{y\in S^4:\sigma_2(y)=t\}\). Then:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(F\) has empty interior, only the charge of \(B\) can attain the residual optimum.
+\item
+  If \(F\) has nonempty interior, every integer charge attains it.
+\end{itemize}
+
+This is a necessary and sufficient criterion under the no-slack hypothesis. Arbitrary closed contacts are allowed, including nonmanifold sets with positive volume and empty interior. The statement does not classify the indefinite case \(\sigma_5<t\) or solve an ASD existence problem. Phase-only and full square rank are not needed for the proof, but every closed nonempty contact set occurs in an explicit smooth full-rank phase class described below.
+
+\subsection{Necessity without transversality}\label{necessity-without-transversality}
+
+Positive semidefiniteness and \(\sigma_4\le m=t\) imply \(\sigma_4=\sigma_5=t\) at every point. The bottom bundle \(B\) lies in \(\ker(G-t^2 I)\). Any charged comparison bundle \(K\) attaining the known optimum \(t\) must lie in this kernel pointwise: the positive-semidefinite form vanishes on each of its vectors. Off \(F\), \(G-t^2I\) is strictly positive on the whole two-plane \(L\). Orthogonality of distinct eigenspaces then gives \(K\perp L\). When \(F\) has empty interior, its complement is dense, so the bundle-map identity \(P_LP_K=0\) extends everywhere, even if eigenvalue multiplicities jump on a positive-volume set. Now \(K\subset L^\perp\) and \(B\subset L^\perp\) are two-planes in the \emph{same} rank-three bundle. The line quotients have zero first Chern class since \(H^2(S^4;\mathbb Z)=0\). Whitney multiplication gives \(c_2(K)=c_2(L^\perp)=c_2(B)\). Non-bottom charges have infimum \(t\) by XX but cannot attain; the bottom bundle always realizes it.
+
+\subsection{Sufficiency by a four-dimensional exact-cost ball}\label{sufficiency-by-a-four-dimensional-exact-cost-ball}
+
+On \(U=\operatorname{int}(F)\) at least four eigenvalues equal \(t^2\) at each point. If some point in \(U\) has \(\sigma_1>t\), this strict inequality holds on a smaller coordinate ball with closure in \(U\). There the four-dimensional kernel is a continuous bundle \(E\) by the spectral gap. If there is no such point, \(G=t^2I\) on all of \(U\); over a smaller closed ball choose a continuous four-plane \(E\) containing \(B\), possible by trivializing \(B\) and its orthogonal complement. In either case \(B\subset E\) and \(G|_E=t^2I\). Choose an orthonormal trivialization \(E=B\oplus D\) on the closed ball. In these coordinates insert a continuous rank-two bundle equal to \(B\) near the boundary with any relative second Chern number: collapse an outer collar to the basepoint, take a map from the ball modulo its boundary to \(S^4=\mathbb H P^1\) of the desired signed degree, and pull back the tautological quaternionic line in \(\mathbb H^2=\mathbb C^4\). At the basepoint identify the line with the first two coordinates. The relative clutching class is that signed degree times a generator of \(\pi_3(U(2))\); gluing to \(B\) outside the ball shifts the global Chern number accordingly. The restricted Gram equals exactly \(t^2I\) on the modified region and on \(B\) elsewhere. This works for continuous data; a smooth optimal field is not asserted for arbitrary input.
+
+\subsection{Contact geometry can be prescribed in a square phase matrix}\label{contact-geometry-can-be-prescribed-in-a-square-phase-matrix}
+
+For any nonempty closed \(F\subset S^4\) there exists smooth \(f:S^4\to[0,1]\) with zero set exactly \(F\). For example cover the open complement by countably many coordinate balls with nonnegative smooth bumps positive on a cover and supported in the complement. Multiply bump \(j\) by a positive coefficient so small that all derivative norms of order at most \(j\) are bounded by \(2^{-j}\) in a finite ambient atlas. Their series converges smoothly, is zero on \(F\), and is positive off \(F\); rescale to \([0,1]\). At \(F=S^4\) use \(f=0\).
+
+Apply the local five-point chirp Gram synthesis of XXIII with the ordered eigenvalues, in the fixed Fourier basis, \[
+ 5+\varepsilon(4-3f/2,\,-1+f,\,-1+f/2,\,-1,\,-1).
+\] The tuple has trace 25 identically. One inverse-function neighborhood covers the compact \(f\) range for sufficiently small \(\varepsilon>0\). The smooth resulting circulant has unit entries and full rank, and the fixed Fourier planes provide the flag. Its \(t^2=5-\varepsilon\) and the second eigenvalue equals \(t^2\) exactly on \(F\). Thus in this class the criterion above gives attainable and nonattainable cases with precisely the prescribed closed contact set; eg a closed ball permits every charge, whereas a closed nowhere-dense set of positive four-volume permits only charge zero. In particular contact volume alone is not decisive. None of this prescribes the connection on \(K\).
+
+\textbf{Next question.} In the one-negative-direction stratum can the same sharp dichotomy hold with extra eigenline hypotheses? At a simple negative eigenline and two-dimensional positive top plane, exact optimizers need not be orthogonal to \(L\) so the density argument does not transfer.
+
+\subsubsection{Local chirp calculation and dependency}\label{local-chirp-calculation-and-dependency}
+
+Set \(\zeta=e^{2\pi i/5}\), \(v_j=\zeta^{j^2} e^{i\theta_j}\) and \(a_k=\sum_j v_j\zeta^{-jk}\); the five Gram eigenvalues of the circulant generated by \(v\) are \(|a_k|^2\). At \(\theta=0\), completing the square gives \(a_k=a_0\zeta^{-k^2/4}\) (indices modulo five), with \(a_0=\sqrt5\). The real Jacobian entry is \(-2\sqrt5\operatorname{Im}\zeta^{(j-k/2)^2}\). Permuting \(k\) by multiplication by two makes this circulant. Its constant Fourier mode vanishes; the nonconstant multipliers of the kernel \(j\mapsto \sin(2\pi j^2/5)\) are nonzero, since they equal \(2\sin(2\pi/5)[\cos(2\pi l/5)-\cos(4\pi l/5)]\) for \(l=1,2,3,4\). Hence the restriction to the real mean-zero phases is a local diffeomorphism to the real trace-25 hyperplane. This proves the smooth synthesis used here. The general equal-threshold minimax infimum and flag conventions are from the \href{https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.9}{five-column attainment companion}; the local circulant chart also appears in the \href{https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.10}{row-threshold companion}.
+
+\end{document}

@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.10 · 31 December 2026**
+**Stefan Welsh · Research collection v0.1.11 · 31 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,12 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.11: positive-semidefinite contact criterion
+           
+[Companion PDF](paper/Phase-Only-PSD-Contacts-v0.1.11.pdf) · [LaTeX](paper/Phase-Only-PSD-Contacts-v0.1.11.tex) · [Markdown](paper/Phase-Only-PSD-Contacts-v0.1.11.md) · [Checks](verification/phase_psd_contacts.py).
+
+For the five-column charged comparison problem under a continuous extremal flag and no strictly slack Gram direction, a non-bottom charge attains the minimax optimum if and only if the contact set has nonempty interior. Every nonempty closed contact set occurs in a smooth full-rank square phase construction. No indefinite or ASD classification is claimed. Earlier manuscripts unchanged.
 
 ## Revision v0.1.10: sharp phase-only row thresholds
            

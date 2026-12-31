@@ -1,0 +1,9 @@
+Five small-rapidity quadratic coefficients, twenty reciprocal-power and monotonicity tests, and five tail calibrations.
+Five absolute full hemisphere density errors bounded by 15 lambda^2 (unit volume); largest rescaled value 1.136315.
+45 whole-density gauge comparisons against the nearer template, including balanced, drifting, matched and biased zooms.
+Exact spherical-profile ODE boundary derivative verified modulo cosh(d)^2-sinh(d)^2=1.
+Five corrected single-core absolute density error checks at fourth order with logarithmic allowance.
+Sixteen full-density matched-zoom excesses against the predicted first correction at four fractional powers.
+Exact first variation of the full hemisphere density is the pure dilation mode (1-R^2)/(1+R^2) for all angles.
+175 exact antipodal cap-product checks for axial, transverse and mixed boosts, including caps larger than hemispheres.
+30 full-curvature moving-exponent quadratures in balanced and core gauges, including exact-energy endpoint.

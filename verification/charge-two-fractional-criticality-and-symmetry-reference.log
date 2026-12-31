@@ -1,0 +1,20 @@
+log(1/k)=2.5, near deficit/k^4=2.05489, far/(12k^4) minus log(1/k)=-0.46844
+log(1/k)=3.5, near deficit/k^4=2.10119, far/(12k^4) minus log(1/k)=-0.45201
+log(1/k)=4.5, near deficit/k^4=2.10767, far/(12k^4) minus log(1/k)=-0.44814
+log(1/k)=5.5, near deficit/k^4=2.10855, far/(12k^4) minus log(1/k)=-0.44740
+log(1/k)=6.5, near deficit/k^4=2.10867, far/(12k^4) minus log(1/k)=-0.44727
+log(1/k)=7.5, near deficit/k^4=2.10869, far/(12k^4) minus log(1/k)=-0.44725
+Six whole-hemisphere quadratures; signed far and near contributions checked separately without subtracting the total from one.
+84 independent Jensen identities and six exact-half logarithmic integrals.
+p=0.100  coefficient=1.0585706  whole-density k=e^-7: 1.0585624
+p=0.250  coefficient=3.8321668  whole-density k=e^-7: 3.8320807
+p=0.375  coefficient=10.3375365  whole-density k=e^-7: 10.3156264
+p=0.500  coefficient=-7.0755953  whole-density k=e^-7: -7.0758399
+Twelve corrected-center full-density coefficients compared with four converged equatorial-layer integrals.
+Exact layer polynomial, inversion and strict logarithmic-chord derivative independently verified.
+lambda=0.075: threshold c=0.4908313, normalized quartic=-0.5976971, boost-grid max error=0.3831929
+lambda=0.040: threshold c=0.4960737, normalized quartic=-0.6380660, boost-grid max error=0.1776721
+lambda=0.020: threshold c=0.4986247, normalized quartic=-0.6568584, boost-grid max error=0.0655061
+lambda=0.010: threshold c=0.4995542, normalized quartic=-0.6635309, boost-grid max error=0.0219072
+lambda=0.005: threshold c=0.4998627, normalized quartic=-0.6657102, boost-grid max error=0.0068847
+Five exact-density threshold solves, five axial quartics, 45 finite-rapidity gains and transverse Hessian signs.

@@ -138,3 +138,8 @@ Install the pinned packages in `verification/charge-two-fractional-moments-requi
 
 Run `python3 verification/charge_two_conformal_fractional_profiles.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
 Install the pinned packages in `verification/charge-two-conformal-profiles-requirements.txt` for the numerical integral diagnostics.
+
+## v0.1.22 charge-two fractional criticality and symmetry breaking companion
+
+Run `python3 verification/charge_two_fractional_criticality_and_symmetry.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
+Install the pinned packages in `verification/charge-two-criticality-requirements.txt` for the numerical integral diagnostics.

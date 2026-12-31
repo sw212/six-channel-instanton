@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.22 — 31 December 2026
+
+- Added optimized critical and subcritical fractional moment expansions and the local symmetry-breaking theorem. Earlier immutable manuscripts unchanged.
+
 ## v0.1.21 — 31 December 2026
 
 - Added uniform conformal moment profiles, finite-scale correction and near-invariant crossover. Earlier immutable manuscripts unchanged.

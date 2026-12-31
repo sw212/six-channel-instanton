@@ -123,3 +123,8 @@ Run `python3 verification/charge_two_peak_and_phase_contact.py` and match the re
 
 Run `python3 verification/charge_two_curvature_moments_and_migration.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
 Install the pinned packages in `verification/charge-two-curvature-moments-requirements.txt` for the numerical integral diagnostics.
+
+## v0.1.19 charge-two critical moments and mixed boosts companion
+
+Run `python3 verification/charge_two_critical_moments_and_mixed_boosts.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
+Install the pinned packages in `verification/charge-two-critical-moments-requirements.txt` for the numerical integral diagnostics.

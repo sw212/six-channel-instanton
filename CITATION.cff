@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
 message: "Please cite the versioned research draft when referring to the proposed result or its verification code."
 title: "Six channels realize the charge-one instanton"
-version: "0.1.19"
+version: "0.1.20"
 authors:
   - family-names: "Welsh"
     given-names: "Stefan"
@@ -143,6 +143,14 @@ references:
     year: 2026
     version: "0.1.19"
     url: "https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.19"
+  - type: generic
+    title: "Charge-two merger sectors and fractional moments"
+    authors:
+      - family-names: "Welsh"
+        given-names: "Stefan"
+    year: 2026
+    version: "0.1.20"
+    url: "https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.20"
 preferred-citation:
   type: generic
   title: "Six channels realize the charge-one instanton"

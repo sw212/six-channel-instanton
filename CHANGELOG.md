@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.20 — 31 December 2026
+
+- Added merger-sector geometry and sharp fixed-fractional-power conformal supremum. Earlier immutable manuscripts unchanged.
+
 ## v0.1.19 — 31 December 2026
 
 - Added uniform critical moment asymptotics and mixed-direction peak migration. Earlier immutable manuscripts unchanged.

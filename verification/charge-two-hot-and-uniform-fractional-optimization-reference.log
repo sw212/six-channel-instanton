@@ -1,0 +1,34 @@
+t=1.5, L=100: relative errors of shift 0.00168202, gain over unshifted gauge 0.00130599
+t=2, L=100: relative errors of shift 0.00055728, gain over unshifted gauge 0.000506339
+t=2.5, L=100: relative errors of shift 0.000222886, gain over unshifted gauge 0.000215968
+t=3, L=100: relative errors of shift 9.402e-05, gain over unshifted gauge 9.30799e-05
+t=4, L=100: relative errors of shift 1.66118e-05, gain over unshifted gauge 1.65951e-05
+15 direct physical-density optimizations, with cancellation-safe value differences; no numerical claim of globality.
+Independent audit: twelve continuous beta-coordinate tilted-core roots and exact normalized curvatures.
+f0 1 f1 0
+Q 2*(4*U*x**3 + 20*U*x**2 + 40*U*x - x**3 - 5*x**2 + 2*x - 12)/(3*(x + 1))
+Qav 8*(x - 1)/(x + 1)
+integrand 96*t*(t - 1)**2*(2*t - 1) integral -8/5
+p=0.18, observed/predicted residual shift 0.9998896 at k=exp(-5.8)
+p=0.3, observed/predicted residual shift 0.9994196 at k=exp(-5.8)
+p=0.5, observed/predicted residual shift 0.9999634 at k=exp(-5.8)
+p=0.64, observed/predicted residual shift 0.9977818 at k=exp(-5.8)
+p=0.75, observed/predicted residual shift 1.0000143 at k=exp(-5.8)
+p=0.87, observed/predicted residual shift 1.0029457 at k=exp(-5.8)
+Exact corrected density dipole jet and beta integral; 18 physical maximizing-slope integrations across the three fixed-power regimes.
+Independent audit: five calibrated dipole perturbations recover the signed displacement and the optimized gain separately.
+p=0.25: absolute location and value errors divided by k^4 at k=exp(-5.4): 0.000868512, 8.69738e-05
+p=0.5: absolute location and value errors divided by k^4 at k=exp(-5.4): 0.0012064, 0.000213966
+p=0.725: absolute location and value errors divided by k^4 at k=exp(-5.4): 0.00416334, 0.000794503
+p=0.75: absolute location and value errors divided by k^4 at k=exp(-5.4): 0.00593378, 0.00106076
+p=0.8: absolute location and value errors divided by k^4 at k=exp(-5.4): 0.0152256, 0.00215087
+p=0.875: absolute location and value errors divided by k^4 at k=exp(-5.4): 0.106185, 0.00755605
+p=0.9: absolute location and value errors divided by k^4 at k=exp(-5.4): 0.231044, 0.0118786
+28 independent physical and scalar-model optimizations across seven powers, including and above three quarters; calibration, not proof of uniformity.
+Independent audit: 18 extended-precision singular integrals, including both logarithmic limits; exact 3/4-centered singular contribution.
+alpha 0.35, L=48: radial relative error 0.04708, transverse max 1.11e-16, second-moment error 2.22e-16
+alpha 0.7, L=48: radial relative error 0.02588, transverse max 2.22e-16, second-moment error 2.22e-16
+alpha 1.1, L=48: radial relative error 0.01717, transverse max 0, second-moment error 2.22e-16
+alpha 1.5, L=48: radial relative error 0.01286, transverse max 2.935e-09, second-moment error 1.51e-10
+alpha 1.7, L=48: radial relative error 0.01247, transverse max 4.869e-05, second-moment error 2.23e-06
+20 physical roots with all five Hessian eigenvalues, hyperbolic trace identity, axis anisotropy and physical second moment.

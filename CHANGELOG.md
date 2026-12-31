@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.26 — 31 December 2026
+
+- Added hot and uniform charge-two fractional optimizer results. Earlier immutable manuscripts unchanged.
+
 ## v0.1.25 — 31 December 2026
 
 - Added polynomial and inverse-logarithmic escape results. Earlier immutable manuscripts unchanged.

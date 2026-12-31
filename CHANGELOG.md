@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.16 — 31 December 2026
+
+- Added the smooth comparison-charge construction for prescribed Lipschitz graph contact patches. Earlier immutable manuscripts unchanged.
+
 ## v0.1.15 — 31 December 2026
 
 - Added a thin-contact obstruction and rough contact construction for comparison charge. Earlier immutable manuscripts unchanged.

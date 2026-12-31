@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.27 — 31 December 2026
+
+- Added the normalized entropy endpoint and finite-angle retuning companion. Earlier immutable manuscripts unchanged.
+
 ## v0.1.26 — 31 December 2026
 
 - Added hot and uniform charge-two fractional optimizer results. Earlier immutable manuscripts unchanged.

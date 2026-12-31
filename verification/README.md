@@ -163,3 +163,8 @@ Install the pinned packages in `verification/charge-two-global-fractional-requir
 
 Run `python3 verification/charge_two_hot_and_uniform_fractional_optimization.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
 Install the pinned packages in `verification/charge-two-global-fractional-requirements.txt` for the numerical integral diagnostics.
+
+## v0.1.27 charge-two entropy and finite-tilt optimization companion
+
+Run `python3 verification/charge_two_entropy_and_finite_tilt_optimization.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
+Install the pinned packages in `verification/charge-two-global-fractional-requirements.txt` for the numerical integral diagnostics.

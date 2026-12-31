@@ -1,0 +1,15 @@
+p=0: relative shift and normalized-moment errors at k=exp(-5): 0.00041019 0.00038249
+p=1e-09: relative shift and normalized-moment errors at k=exp(-5): 0.00041019 0.00038249
+p=0.004: relative shift and normalized-moment errors at k=exp(-5): 0.00041094 0.00038331
+p=0.07: relative shift and normalized-moment errors at k=exp(-5): 0.00042942 0.00040409
+p=0.23: relative shift and normalized-moment errors at k=exp(-5): 0.00074246 0.00075194
+p=0.34: relative shift and normalized-moment errors at k=exp(-5): 0.0054607 0.005801
+Endpoint angular constant a(0)=8.94375529901; 21 cancellation-safe physical optimizations, including exact entropy and moving exponents.
+Independent entropy audit: adaptive endpoint constant; 25 dual round-profile comparisons and 20 compensated Hessian checks through p=0.
+alpha 0.65 L 16 exact D*=7.2287543; two-width optimal-profile loss 0.528435, target 0.549306
+alpha 0.65 L 32 exact D*=12.7109528; two-width optimal-profile loss 0.537437, target 0.549306
+alpha 0.65 L 48 exact D*=18.0873265; two-width optimal-profile loss 0.540965, target 0.549306
+alpha 1.22 L 16 exact D*=12.0449701; two-width optimal-profile loss 0.537200, target 0.549306
+alpha 1.22 L 32 exact D*=22.1076834; two-width optimal-profile loss 0.542482, target 0.549306
+alpha 1.22 L 48 exact D*=32.0534228; two-width optimal-profile loss 0.544599, target 0.549306
+72 direct physical finite-offset checks about the exact score root, with three tilt azimuths; six direct retuning improvements.

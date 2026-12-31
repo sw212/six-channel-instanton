@@ -1,0 +1,42 @@
+tilt 0.3 azimuth 0.07 d -0.60: direct log-peak ratios 0.99684959 0.99993112 0.99999930
+tilt 0.3 azimuth 0.07 d 0.12: direct log-peak ratios 0.99920171 0.99998366 0.99999983
+tilt 0.3 azimuth 1.20 d -0.60: direct log-peak ratios 0.99684959 0.99993112 0.99999930
+tilt 0.3 azimuth 1.20 d 0.12: direct log-peak ratios 0.99920171 0.99998366 0.99999983
+tilt 1.7 azimuth 0.07 d -0.60: direct log-peak ratios 0.99687062 0.99993113 0.99999930
+tilt 1.7 azimuth 0.07 d 0.12: direct log-peak ratios 0.99922286 0.99998367 0.99999983
+tilt 1.7 azimuth 1.20 d -0.60: direct log-peak ratios 0.99687062 0.99993113 0.99999930
+tilt 1.7 azimuth 1.20 d 0.12: direct log-peak ratios 0.99922286 0.99998367 0.99999983
+24 high-precision physical peak comparisons using separate two-dimensional stationary solves for each orientation.
+alpha 0.65 tilt 0.65: physical score and curvature retune ratios 1.075464 1.048013 1.034550
+alpha 0.65 tilt 1.60: physical score and curvature retune ratios 1.079555 1.049593 1.035349
+alpha 1.06 tilt 0.65: physical score and curvature retune ratios 1.049756 1.030940 1.022041
+alpha 1.06 tilt 1.60: physical score and curvature retune ratios 1.051264 1.031577 1.022359
+12 cancellation-safe physical angular score and constrained-curvature comparisons for the retuned log-peak coefficient.
+Independent audit: 12 exact-envelope evaluations at extreme azimuths and tilts with normalized positive derivative.
+alpha 0.72 tilt 0.60 L 13 budget/c 0.0: scaled lower-root ratio 1.04033428
+alpha 0.72 tilt 0.60 L 13 budget/c 0.3: scaled lower-root ratio 1.03730084
+alpha 0.72 tilt 0.60 L 27 budget/c 0.0: scaled lower-root ratio 1.02166455
+alpha 0.72 tilt 0.60 L 27 budget/c 0.3: scaled lower-root ratio 1.02007649
+alpha 0.72 tilt 1.45 L 13 budget/c 0.0: scaled lower-root ratio 1.04236801
+alpha 0.72 tilt 1.45 L 13 budget/c 0.3: scaled lower-root ratio 1.02842670
+alpha 0.72 tilt 1.45 L 27 budget/c 0.0: scaled lower-root ratio 1.02222060
+alpha 0.72 tilt 1.45 L 27 budget/c 0.3: scaled lower-root ratio 1.01512939
+alpha 1.20 tilt 0.60 L 13 budget/c 0.0: scaled lower-root ratio 1.03388640
+alpha 1.20 tilt 0.60 L 13 budget/c 0.3: scaled lower-root ratio 1.03364108
+alpha 1.20 tilt 0.60 L 27 budget/c 0.0: scaled lower-root ratio 1.01370423
+alpha 1.20 tilt 0.60 L 27 budget/c 0.3: scaled lower-root ratio 1.01271179
+alpha 1.20 tilt 1.45 L 13 budget/c 0.0: scaled lower-root ratio 1.03079358
+alpha 1.20 tilt 1.45 L 13 budget/c 0.3: scaled lower-root ratio 1.02283601
+alpha 1.20 tilt 1.45 L 27 budget/c 0.0: scaled lower-root ratio 1.01392073
+alpha 1.20 tilt 1.45 L 27 budget/c 0.3: scaled lower-root ratio 1.00953636
+16 cancellation-safe equal-or-raised-moment boundary calibrations by physical angular contrast and radial Hessian quadrature.
+Independent audit: 6 high-precision, constant-physical-peak three-variable comparisons; no separate-optimum substitution.
+alpha 0.65 tilt 0.7: Lambert top-budget quotient errors 5.2e-09 4e-13 9.7e-15
+alpha 0.65 tilt 1.6: Lambert top-budget quotient errors 9.6e-09 7.3e-13 6.8e-15
+alpha 0.65 tilt 2.4: Lambert top-budget quotient errors 1.6e-08 1.2e-12 1.4e-15
+alpha 1.10 tilt 0.7: Lambert top-budget quotient errors 4.2e-07 3.7e-12 8e-15
+alpha 1.10 tilt 1.6: Lambert top-budget quotient errors 1.4e-07 1.2e-12 4.9e-15
+alpha 1.10 tilt 2.4: Lambert top-budget quotient errors 6e-08 4.8e-13 2.6e-15
+36 positive physical two-sided upper/lower retuning comparisons at the moving maximum budget, with equality and first-layer exclusion checks.
+Independent audit: 24 tangent-budget coefficient and exact discarded intermediate-annulus mass checks.
+16 mixed-azimuth high-precision physical strong/weak peak solves; 16 exact-pole recenter gains and 16 directly transformed Lorentz-chord checks.

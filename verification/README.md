@@ -173,3 +173,8 @@ Install the pinned packages in `verification/charge-two-global-fractional-requir
 
 Run `python3 verification/charge_two_global_localization_and_azimuth_optimization.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
 Install the pinned packages in `verification/charge-two-global-fractional-requirements.txt` for the numerical integral diagnostics.
+
+## v0.1.29 charge-two peak tradeoffs and hemisphere maxima companion
+
+Run `python3 verification/charge_two_peak_tradeoffs_and_hemisphere_maxima.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
+Install the pinned packages in `verification/charge-two-global-fractional-requirements.txt` for the numerical integral diagnostics.

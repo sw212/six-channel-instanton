@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.29 — 31 December 2026
+
+- Added the peak tradeoffs and hemisphere maxima companion. Earlier immutable manuscripts unchanged.
+
 ## v0.1.28 — 31 December 2026
 
 - Added the global localization, retuning and azimuth optimization companion. Earlier immutable manuscripts unchanged.

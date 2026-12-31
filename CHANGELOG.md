@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.28 — 31 December 2026
+
+- Added the global localization, retuning and azimuth optimization companion. Earlier immutable manuscripts unchanged.
+
 ## v0.1.27 — 31 December 2026
 
 - Added the normalized entropy endpoint and finite-angle retuning companion. Earlier immutable manuscripts unchanged.

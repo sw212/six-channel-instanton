@@ -1,0 +1,20 @@
+32 constrained physical score roots with scaled curvature, finite radial departures, and optimized loss; two physical core scales and two tilt azimuths per exponent.
+Independent localization audit: 33 exact round-cap mass checks and 12 physical optimal-tilt budget boundary points.
+alpha 0.65 L 16: worst absolute corrected profile error in epsilon squared units 1.673e-05
+alpha 0.65 L 28: worst absolute corrected profile error in epsilon squared units 7.0138e-09
+alpha 1.16 L 16: worst absolute corrected profile error in epsilon squared units 0.016774
+alpha 1.16 L 28: worst absolute corrected profile error in epsilon squared units 6.7957e-06
+72 physical corrected-profile values plus 24 direct constrained root-versus-Lambert comparisons.
+Independent inverse-rapidity audit: 15 high-precision bracketed bounded roots, optimized values and exact score curvatures.
+42 exact physical latitude/azimuth moment-order sweeps across the two transition powers and entropy, plus 6 latitude peak-order sweeps.
+Independent angular-order audit: 16 semicircle-conditioned strict sweeps and 8 exactly flat power checks.
+alpha 0.55 tilt 0.7 d -0.35: aligned-minus-orthogonal price ratios: 1.00000001 1.00000000 1.00000000
+alpha 0.55 tilt 0.7 d 0.25: aligned-minus-orthogonal price ratios: 1.00000001 1.00000000 1.00000000
+alpha 0.55 tilt 1.8 d -0.35: aligned-minus-orthogonal price ratios: 1.00000001 1.00000000 1.00000000
+alpha 0.55 tilt 1.8 d 0.25: aligned-minus-orthogonal price ratios: 1.00000000 1.00000000 1.00000000
+alpha 1.20 tilt 0.7 d -0.35: aligned-minus-orthogonal price ratios: 1.00016864 1.00000002 1.00000000
+alpha 1.20 tilt 0.7 d 0.25: aligned-minus-orthogonal price ratios: 1.00002098 1.00000001 1.00000000
+alpha 1.20 tilt 1.8 d -0.35: aligned-minus-orthogonal price ratios: 1.00010148 1.00000001 1.00000000
+alpha 1.20 tilt 1.8 d 0.25: aligned-minus-orthogonal price ratios: 0.99979810 0.99999998 1.00000000
+24 cancellation-safe physical azimuth contrasts, controlling both physical and kernel coordinate differences before summation.
+Independent coefficient audit: 9 positive rescaled annulus integrals against the analytic partial mass law.

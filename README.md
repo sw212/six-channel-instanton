@@ -1,6 +1,6 @@
 # Six channels realize the charge-one instanton
 
-**Stefan Welsh · Research collection v0.1.16 · 31 December 2026**
+**Stefan Welsh · Research collection v0.1.17 · 31 December 2026**
 
 [Read the paper](paper/Six-Channel-Instanton-v0.1.2.pdf) · [LaTeX source](paper/Six-Channel-Instanton-v0.1.2.tex) · [Check the computations](verification/README.md) · [Citation](CITATION.cff)
 
@@ -19,6 +19,12 @@ There exists a smooth matrix field $C:S^4\to M_6(\mathbb C)$ such that
 ```
 
 For $K=\ker C$, the orthogonal projection connection $P_K d$ is gauge-equivalent to the charge-one BPST connection. The revised lower-bound argument excludes every continuous **rectangular** $M\times N$ unit-modulus matrix with $N\leq5$, rank $N-2$, and nonzero $c_2(K)$, irrespective of the connection. In addition $M\geq N$ is necessary even without the unit-modulus constraint. Thus $6\times6$ is minimal in both dimensions.
+
+## Revision v0.1.17: exact charge-two conformal peak and phase-contact regularity
+           
+[Companion PDF](paper/Charge-Two-Peak-and-Phase-Contact-Regularity-v0.1.17.pdf) · [LaTeX](paper/Charge-Two-Peak-and-Phase-Contact-Regularity-v0.1.17.tex) · [Markdown](paper/Charge-Two-Peak-and-Phase-Contact-Regularity-v0.1.17.md) · [Checks](verification/charge_two_peak_and_phase_contact.py).
+
+The exact finite-scale charge-two conformal energy-density peak and optimal gauge are determined; independent comparison-bundle contact-regularity results concern phase-only observations. The contact comparison-bundle results are not higher-charge ASD constructions. Earlier manuscripts unchanged.
 
 ## Revision v0.1.16: smooth comparison charge on prescribed Lipschitz contact patches
            

@@ -114,3 +114,7 @@ Run `python3 verification/phase_wild_contact_charge.py` and match the reference 
 ## v0.1.16 phase-only Lipschitz contact patch companion
 
 Run `python3 verification/phase_lipschitz_patch_charge.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.
+
+## v0.1.17 charge-two peak and phase-contact companion
+
+Run `python3 verification/charge_two_peak_and_phase_contact.py` and match the reference log. The conformal optimum is for the ASD connection; phase contact results concern comparison bundles, not a higher-charge phase realization.

@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.25 — 31 December 2026
+
+- Added polynomial and inverse-logarithmic escape results. Earlier immutable manuscripts unchanged.
+
 ## v0.1.24 — 31 December 2026
 
 - Added the subpower axial escape theorem and peak-curvature-cap optimization. Earlier immutable manuscripts unchanged.

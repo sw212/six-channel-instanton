@@ -1,0 +1,13 @@
+alpha 0.25, L=40 location error 2.14939e-13, relative gain error 2.22045e-16
+alpha 0.64, L=40 location error 0, relative gain error 1.4877e-14
+alpha 0.80, L=40 location error 0, relative gain error 8.88178e-16
+alpha 1.30, L=40 location error 1.2983e-09, relative gain error 4.56404e-11
+alpha 1.70, L=40 location error 0.0036109, relative gain error 9.57373e-05
+25 physical quadratures; signs and global optimization require the analytic estimates.
+Independent audit: spherical log-base Lipschitz extrema at 5 rapidities; model curvature, paired slope signs and root concavity at 8 detunings.
+t=0.3; rapidity discrepancy 0.00147757; first-correction discrepancy 0.000110956 at L=120
+t=1; rapidity discrepancy 0.000176252; first-correction discrepancy 0.00167539 at L=120
+t=2; rapidity discrepancy 0.000105285; first-correction discrepancy 0.0102852 at L=120
+t=4; rapidity discrepancy 4.10899e-06; first-correction discrepancy 0.156167 at L=120
+16 direct spherical curvature quadratures versus independent beta-prime profile and stationarity root. Not a global numerical proof.
+Independent beta-CDF adaptive quadrature: 6 root, transverse Hessian and finite-difference curvature checks, t=0.003 through 8.

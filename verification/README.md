@@ -94,3 +94,7 @@ Run `python3 verification/phase_row_thresholds.py` and match the reference log. 
 ## v0.1.11 phase-only PSD contact criterion companion
 
 Run `python3 verification/phase_psd_contacts.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.
+
+## v0.1.12 phase-only index-one contact companion
+
+Run `python3 verification/phase_index_one_contacts.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.

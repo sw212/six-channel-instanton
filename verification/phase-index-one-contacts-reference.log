@@ -1,0 +1,5 @@
+4228 direct fixed-observation minimax replays, both signs and varying charges, poles/contact/collar included.
+Four local index Jacobian checks: absolute limiting determinant one. Charge proof uses the analytic transverse zero.
+87 independent actual phase-circulant Gram reconstructions in the fixed Fourier order.
+211 independent upper/lower chart projector overlaps in the smooth collar.
+65 oriented regular-preimage tangent checks for controls of degrees -15 through 15 (selected values).

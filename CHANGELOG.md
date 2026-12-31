@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.12 — 31 December 2026
+
+- Added an index-one phase-field example with every comparison charge attaining on a two-sphere contact. Earlier immutable manuscripts unchanged.
+
 ## v0.1.11 — 31 December 2026
 
 - Added the exact positive-semidefinite contact criterion and square phase synthesis. Earlier immutable manuscripts unchanged.

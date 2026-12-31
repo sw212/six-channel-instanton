@@ -1,0 +1,5 @@
+180 four-row exact-form Gram and one-slack inertia replays.
+180 square all-phase fixed-Fourier Gram and pole degeneracy replays.
+41 two-row exact-nullspace rank checks; signed charge and minimality are analytic.
+Four independent real chirp autocorrelation derivatives; three centred Jacobian difference checks.
+508 specialized phase matrices; 4064 exact characteristic polynomial evaluations; 12 nonzero chirp Jacobians over three prime fields.

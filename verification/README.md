@@ -86,3 +86,7 @@ Run `python3 verification/variable_minimax.py` and `python3 verification/conform
 ## v0.1.9 phase-only minimax attainment companion
 
 Run `python3 verification/phase_attainment.py` and match the reference log. Finite checks do not constitute a higher-charge ASD realization.
+
+## v0.1.10 phase-only row threshold companion
+
+Run `python3 verification/phase_row_thresholds.py` and match the reference log. The result concerns comparison bundles, not a higher-charge ASD realization.

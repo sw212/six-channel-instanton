@@ -1,0 +1,8 @@
+Full rational round density and boosted derivative agree identically; threshold and abelian crossover coefficient verified.
+7530 exact mesh intervals: sign order, meridian values and pole selection, including equality thresholds and q=3.
+Exact full-density restriction and derivative identities passed.
+11200 exact rational meridian intervals, including q=3 and formal r=1.
+2940 direct five-coordinate peak comparisons with arbitrary transverse directions/latitude; circular degeneracy and formal limiting displacement tested.
+Exact axial normal coefficient, angular splitting, circle identity, bubble denominator and mass normalization checks passed.
+8 angular quadratures and 8 radial beta coefficients (including p=.51).
+Full-density quadrature: 12 joint large-p cases, 2 outer, 3 two-core, and 2 critical logarithmic differences agree with the analytic asymptotics at the tested scales.

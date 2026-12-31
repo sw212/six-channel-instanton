@@ -118,3 +118,8 @@ Run `python3 verification/phase_lipschitz_patch_charge.py` and match the referen
 ## v0.1.17 charge-two peak and phase-contact companion
 
 Run `python3 verification/charge_two_peak_and_phase_contact.py` and match the reference log. The conformal optimum is for the ASD connection; phase contact results concern comparison bundles, not a higher-charge phase realization.
+
+## v0.1.18 charge-two curvature moments and migration companion
+
+Run `python3 verification/charge_two_curvature_moments_and_migration.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
+Install the pinned packages in `verification/charge-two-curvature-moments-requirements.txt` for the numerical integral diagnostics.

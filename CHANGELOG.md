@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.18 — 31 December 2026
+
+- Added curvature moment asymptotics and directional peak migration results. Earlier immutable manuscripts unchanged.
+
 ## v0.1.17 — 31 December 2026
 
 - Added the exact charge-two optimum and phase-contact regularity results. Earlier immutable manuscripts unchanged.

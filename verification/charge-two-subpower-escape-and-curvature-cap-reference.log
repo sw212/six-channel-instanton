@@ -1,0 +1,6 @@
+growing-c final location error 9.68e-10, relative gain error 5.15e-10
+growing-c final location error 2.11e-09, relative gain error 9.07e-10
+growing-c final location error 1.04e-09, relative gain error 5.43e-10
+15 exact-density axial optimization diagnostics at growing c; not a global numerical proof.
+75 independent complex-step derivatives and nonnegative pole-pair Taylor remainder checks.
+980 exact physical density/boost inequalities, 12 exact polar costs, and 30 constrained profile optimizations.

@@ -148,3 +148,8 @@ Install the pinned packages in `verification/charge-two-criticality-requirements
 
 Run `python3 verification/charge_two_global_fractional_transition.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
 Install the pinned packages in `verification/charge-two-global-fractional-requirements.txt` for the numerical integral diagnostics.
+
+## v0.1.24 charge-two subpower escape and curvature cap companion
+
+Run `python3 verification/charge_two_subpower_escape_and_curvature_cap.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
+Install the pinned packages in `verification/charge-two-global-fractional-requirements.txt` for the numerical integral diagnostics.

@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.24 — 31 December 2026
+
+- Added the subpower axial escape theorem and peak-curvature-cap optimization. Earlier immutable manuscripts unchanged.
+
 ## v0.1.23 — 31 December 2026
 
 - Added the moving half-power crossover, global fine-scale optimizer theorem and finite-core threshold correction. Earlier immutable manuscripts unchanged.

@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.30 — 31 December 2026
+
+- The prescribed balanced charge-two family has a critical weak-hemisphere boost: the weak-pole core competes with the old equator, including exact axial crossing and higher-order tilted selection. This is not a global peak transition or higher-charge phase realization. Earlier immutable manuscripts unchanged.
+
 ## v0.1.29 — 31 December 2026
 
 - Added the peak tradeoffs and hemisphere maxima companion. Earlier immutable manuscripts unchanged.

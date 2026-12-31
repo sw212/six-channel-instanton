@@ -178,3 +178,7 @@ Install the pinned packages in `verification/charge-two-global-fractional-requir
 
 Run `python3 verification/charge_two_peak_tradeoffs_and_hemisphere_maxima.py` and match the reference log. The curvature results are for the established ASD connection, not a higher-charge phase realization.
 Install the pinned packages in `verification/charge-two-global-fractional-requirements.txt` for the numerical integral diagnostics.
+
+## v0.1.30 critical weak-hemisphere companion
+
+Run `python3 verification/charge_two_critical_weak_hemisphere.py` and match the reference log. The exact algebraic result and numerical diagnostics concern the specified weak hemisphere of a given charge-two connection; they do not construct phase rows.

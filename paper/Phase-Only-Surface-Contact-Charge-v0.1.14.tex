@@ -1,0 +1,339 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=.80in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Surface-supported comparison charge: localization and sharp
+regularity}\label{surface-supported-comparison-charge-localization-and-sharp-regularity}
+
+\section{06V-XXVII. Surface localization of comparison charge and a pole
+condition}\label{v-xxvii.-surface-localization-of-comparison-charge-and-a-pole-condition}
+
+\textbf{AI-audited theorem; not human peer reviewed.} In the
+\href{https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.13}{fixed-axis
+comparison model}, a rank-two complex plane in the trivial five-bundle
+over \(S^4\) is compared to the diagonal Hermitian form with entries
+\((H,f,0,0,-N)\), where \(H,N>0\) and \(f\ge0\) are continuous. The
+comparison plane is required to be nonpositive on each fibre. Its charge
+is the second Chern number, not a prescribed connection. Suppose the
+contact \(F\) is a finite disjoint union of closed smooth oriented
+embedded surfaces in the oriented \(S^4\). The rank-two comparison plane
+\(K\) is continuous. Project off the positive axis as in XXVI, retaining
+the notation \(K\subset\mathbb C^4=\mathbb Cp\oplus B\oplus\mathbb Cn\),
+with \(B=\mathbb C^2\). Write \(P,D\) for the \(p,n\) coordinate
+functionals. Then \(P\wedge D=0\) by density. On \(U=\{P\ne0\}\) let
+\(L=\ker(P|_K)\subset B\), \(Q=B/L\). The line \(L\) is contained in
+\(B\) because \(D=\beta P\) on \(U\), with continuous scalar \(\beta\),
+and at points outside \(F\) one has \(\beta\ne0\). Normalize a vector in
+\(K\) to have \(p\)-coordinate one. Its \(B\)-coordinate modulo \(L\)
+defines a continuous section \(w\) of \(Q\) on \(U\), independent of
+normalization choices beyond \(P=1\).
+
+Here \(p\) denotes the unit weak-positive coordinate vector. A surviving
+positive coordinate away from the contact must have a nonzero negative
+coordinate because \(f|P|^2\le N|D|^2\). Let
+\(E=\{p\in K_y\}\subset F\cap U\). Select a compact smoothly bounded
+subsurface \(S\subset F\cap U\) with \(E\subset\operatorname{int}_F S\).
+Such subsurfaces exist by a smooth exhaustion and a regular-value cut on
+the open surface \(F\cap U\). One may arrange \(w\ne0\) on
+\(\partial S\) \textbf{if} all zeros of \(w\) in the chosen region where
+\(\beta=0\) are contained inside and all other boundary zeros can be
+removed. More precisely, no extra assumption is needed: on
+\(\partial S\), the pair \((w,\beta)\) is nowhere zero, so a small
+perturbation of \(w|_S\) through sections makes its boundary nonzero,
+preserving the pair's nonvanishing there. Extend that perturbation to a
+narrow tube by pullback and cutoff. One must compute the relative degree
+with the perturbed boundary section, not assert that the unperturbed
+\(w\) is necessarily nonzero. Write \(w_b\) for such a small admissible
+perturbation. Orient the normal plane to each component of \(S\) by the
+orientations of \(S\) and \(S^4\). Let \(m_i\) be the integer winding
+number of \(\beta\) on a small positive normal meridian in
+\(U\setminus F\) over its \(i\)th component \(S_i\). It is constant on
+that component by transport in the oriented normal circle bundle, with
+no requirement that \(\beta\) be a submersion. Then the signed formula
+is \[
+ \langle c_2(K),[S^4]\rangle
+ =-\sum_i m_i\;\langle c_1(Q|_{S_i},w_b|_{\partial S_i}),[S_i,\partial S_i]\rangle .
+\] For closed components the factor is the ordinary Chern number. For
+nonzero \(m_i\), \(\beta\) must vanish all along the central surface
+\(S_i\) (an extension to a disk free of zeros gives zero winding). Thus
+for contributing components \(w\) was already nonzero on their boundary
+and \(w_b\) can be replaced by \(w\) there. Components with \(m_i=0\)
+contribute zero, regardless of the small perturbation. No assumption on
+the zero set inside the contact, no transversality of the phase, and no
+particular normal framing is required.
+
+\textbf{Section and index proof.} The fixed vector \(p\) defines a
+global section of the complex rank-two quotient \(G=\mathbb C^4/K\),
+vanishing exactly at \(E\). On \(U\), \(G\) is isomorphic to
+\(Q\oplus\mathbb C\): represent \(K\) by \(L\) and a normalized vector
+\((1,u,\beta)\); the quotient map sends \((x,b,z)\) to
+\(([b]-xw,z-x\beta)\). Thus the section is \((-w,-\beta)\). Since
+\(c_1(K)=0\) globally, the Whitney identity gives \(c_2(G)=-c_2(K)\).
+The zero index of the section on a small closed normal disk bundle over
+\(S\) equals the integral of \(c_2(G)\) on the entire sphere by
+excision. Boundary corners may be rounded or retained as an oriented
+manifold with boundary. On the vertical circle boundary \(\beta\ne0\).
+On the side over \(\partial S\) the pair is nowhere zero if the tube is
+small, by compactness and the original section's nonvanishing at
+boundary points. Trivialize \(Q\) along normal fibers by a bundle
+identification with the pullback of \(Q|_S\) restricting to the identity
+on the zero section (e.g.~homotopy invariance of bundles over a disk
+retraction). Homotope the first coordinate to its central value via
+fiber contraction. The first coordinate is uniformly close in each
+boundary collar to its central section, so the homotopy stays nonzero in
+pairs over the side; it is automatically safe on the circle boundary.
+Perturb this central section slightly to be smooth transverse with no
+boundary zeros, preserving nonvanishing in pairs. For a continuous
+\(Q\), use a smooth isomorphic line bundle on the surface and transport
+the perturbation. The resulting section \(w_b\) has finitely many
+interior zeros, unsigned or signed according to the ordinary oriented
+local index. At a zero \(x_i\) restrict to a trivial normal disk bundle
+over a tiny base disk about \(x_i\). On its boundary the pair remains
+nonzero while one contracts the base argument in \(\beta\) to \(x_i\);
+on the base-disk side \(w_b\) is nonzero and on normal-circle faces
+\(\beta\) is nonzero for every base argument. The local degree is now
+the product of the base local index of \(w_b\) and the normal disk
+degree \(m_i\). There is no permutation sign for the two real two-planes
+and negating two complex coordinates preserves orientation. Sum these
+local degrees. This also proves independence of all auxiliary cuts and
+perturbations.
+
+\textbf{A necessary loss of the positive coordinate.} If \(P\) never
+vanishes on any point of \(F\), take \(S=F\). Since \(P\) maps \(K|_F\)
+onto a trivial complex line, \(c_1(L|_F)=c_1(K|_F)=0\). As \(B\) is
+trivial, \(c_1(Q|_F)=0\) on each component. Hence \(c_2(K)=0\), even if
+every normal phase has nonzero winding. The same conclusion holds when
+each contact component is either contained in \(U\) or disjoint from it
+(the latter cannot contain \(E\)). In particular, a nonzero charge
+requires a connected surface component meeting both \(\{P=0\}\) and
+\(\{P\ne0\}\), with nonzero relative degree and meridional winding on a
+contributing patch. Meridional winding alone is insufficient.
+
+\textbf{Signed calibration on the actual XXV examples.} Choose the
+ambient orientation on \(S^4\) as the outward boundary of coordinates
+\((\Re w,\Im w,\Re z,\Im z,s)\), and the complex orientation on \(B\)
+from \((a,b)\). The constant vector \(p\) lies in the XXV graph only at
+the north pole; the entire lower hemisphere lies in the three-space not
+containing \(p\). For the orientation-preserving degree-\(d\) pullback,
+over a small north-pole disk in \(F=\{z=0\}\) the line \(L\) is constant
+\(\mathbb Ca\), the section \(w_b\) is the \(b\) coordinate proportional
+to \(w^d\) by a smooth positive factor, and \(\beta\) equals \(z\) times
+a smooth positive factor. Thus the relative line degree is \(d\), the
+positive-meridian winding is one, and
+\(\langle c_2(K),[S^4]\rangle=-d\). Conjugating \(w\) changes the sign
+to \(+d\). The chart is an oriented chart at the north pole because
+moving the outward real \(s\)-axis across four real coordinate axes has
+positive sign. This evaluates the examples without choosing a global
+gauge or perturbing a high-order zero at the pole. It does not produce
+an ASD connection.
+
+\textbf{Next.} Can the relative Euler data be realized for prescribed
+surface and prescribed weak eigenvalue vanishing profile, not just the
+round surface and one phase observation? Distinguish realization by
+comparison subbundles for a diagonal form from realization of that form
+by a smooth matrix with entrywise unit modulus.
+
+\textbf{Independent audit.} On the lower hemisphere of the
+\href{https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.12}{smooth
+example}, project the constant null vector \(a\) onto \(K\). Its sole
+zero is at the south pole, with derivative in the \((b,n)\) coordinates
+equal, up to a simultaneous sign, to \((-\bar z,\bar w)\). The real
+Jacobian is positive (two conjugations and a real two-plane swap); the
+south chart orientation is negative. Thus the index is \(-1\) for \(K\)
+itself, independently confirming the quotient-section sign. Local
+trivialization in the factorization is only on disks around the zeros;
+no global orientation of the chosen coordinates in a nontrivial line
+bundle is needed. The normal disk radius can be chosen uniformly small
+over the compact subsurface so its boundary avoids all the contact
+components. Product-degree and perturbed real-Jacobian tests verify
+sample sign conventions, not excision itself.
+
+\section{06V-XXVIII. Local implantation and a sharp regularity criterion
+for surface
+contacts}\label{v-xxviii.-local-implantation-and-a-sharp-regularity-criterion-for-surface-contacts}
+
+\textbf{AI-audited theorem; not human peer reviewed.} The necessity uses
+the preceding surface-localization theorem; the construction is
+independent. Work in the same fixed axes on \(S^4\) with diagonal
+comparison form \((H,f,0,0,-N)\), \(H,N>0\) continuous, \(f\ge0\)
+continuous. Assume for the necessity direction that \(F=\{f=0\}\) is a
+finite disjoint union of closed oriented smooth embedded surfaces. Use
+coordinate neighborhoods \((w,z)\in\mathbb C^2\) with \(F=\{z=0\}\). Fix
+\(0<\alpha\le1\); regularity of a plane field means regularity of its
+orthogonal Grassmann projector.
+
+\textbf{Criterion.} There exists a two-plane of nonzero charge with
+nonpositive restriction and \(C^{0,\alpha}\) regularity if and only if
+there is a nonempty surface patch with a tubular coordinate neighborhood
+on which \(f(w,z)\le C|z|^{2\alpha}\). If the patch condition holds,
+\emph{every} integer charge is attained. For \textbf{smooth} comparison
+planes the same equivalence holds with exponent 2 (the Lipschitz
+criterion); the comparison form itself need only be continuous. In the
+merely continuous category every integer charge is attained without any
+rate assumption as soon as \(F\) contains a smooth surface disk. For
+sufficiency the contact may have other, even singular, components and
+may contain more than the chosen disk. For necessity the stated
+smooth-surface localization hypotheses matter. The charge concerns
+planes, not an ASD connection. The zero charge always occurs.
+
+\textbf{Necessity.} Drop the positive axis to get the isomorphic
+four-coordinate plane. Injectivity on the plane and compactness ensure
+preservation of regularity: its new projection is a smooth function of
+the old plane on the open set of transversality to the discarded axis.
+By the signed localization theorem XXVII, some compact patch in
+\(U=\{P\ne0\}\) has \(m_i\ne0\). The normalized compensation
+\(D=\beta P\) is \(C^{0,\alpha}\) there (e.g., use the Riesz quotient
+with denominator \(\|P\|^2\)). On every point of that central patch
+\(\beta=0\), otherwise its normal-disk degree would vanish. On a smaller
+compact patch there is thus a common bound
+\(|\beta(w,z)|\le C'|z|^\alpha\). Along a normalized vector with
+\(P=1\), nonpositivity gives \(f\le N|\beta|^2\) everywhere in the
+chart. The Lipschitz estimate is necessary for a smooth plane.
+
+\textbf{Implanting the fixed generator.} Use the explicit XXV generator
+\(K_*\) on the unit \(S^4\), whose charge has unit absolute value. The
+upper plane has an orthonormal frame \(a\) and \(u p+b_0(w'b+z'n)\),
+with \(|u|\le1\), \(b_0\ge1\). The lower plane lies in
+\(W=\langle a,b,n\rangle\) and is nonpositive without any constraint.
+Pull \(K_*\) back by a map supported in a small coordinate ball,
+constant at the south pole outside. To specify the map, for
+\(v\in\mathbb R^4\) of norm \(r\) define \[
+ T(v)=(v\sin\chi(r)/r,\cos\chi(r)),
+\] where \(\chi\) is smooth, linear with positive slope near zero,
+strictly increases to \(\pi\) by \(r=1\) and is identically \(\pi\)
+beyond (choose the transition flat at one). The ratio is continued
+smoothly at zero. On the upper cap (\(\cos\chi\ge0\)) this ratio has a
+positive lower bound \(c\) independent of any ambient coordinate radius.
+The induced based map on the one-point compactification has absolute
+degree one; there is exactly one regular preimage of the north pole. On
+that cap the modulus of the second complex coordinate of \(T\) is at
+least \(c|v_2|\). For signed multiplicity first apply \(T\) and then the
+smooth sphere map \(H_{\pm d}\) of XXV, which raises the first complex
+coordinate to degree \(d\) (or conjugates before raising it) and divides
+by the norm. The sign of the hemisphere is unchanged and the modulus of
+the second coordinate cannot decrease because the normalizing factor is
+at most one. Degree multiplication gives all nonzero signed charges.
+
+In coordinates take \(v=(w/r_0,\ (|z|/r_0)^\alpha e^{i\arg z})\),
+assigning the second coordinate zero at \(z=0\). This
+orientation-preserving radial change in the normal plane is a
+homeomorphism and is \(\alpha\)-Hölder on bounded coordinate sets: split
+into \(|z-z'|\ge\max(|z|,|z'|)/2\), using the triangle bound, or the
+complementary case, where the derivative on their segment is
+\(O(\max(|z|,|z'|)^{\alpha-1})\). It is smooth for \(\alpha=1\). The
+inverse image of the active ball lies in the bidisk \(|z|,|w|\le r_0\),
+which can be taken compact in the patch. On the upper cap, \[
+ N b_0^2|z'|^2 \ge (\inf N)c^2 r_0^{-2\alpha}|z|^{2\alpha} \ge f(w,z)u^2
+\] by choosing the radius small in the fixed growth estimate. On the
+lower cap and outside the bidisk the plane lies in \(W\). No derivatives
+of \(f\) were used in the construction. At points where \(K_*\) meets
+the weak positive axis the normal radial change provides exactly the
+needed compensation. This proves sufficiency, including smoothness for
+the quadratic-rate case. If \(f\) is smooth, nonnegative and vanishes on
+the surface disk, normal Taylor expansion from each normal minimum gives
+the quadratic bound on a smaller patch automatically (a bounded second
+normal derivative suffices).
+
+\textbf{Continuous compensation.} In a fixed closed bidisk in the chart
+on which the central disk is contact, define
+\(M(t)=\max_{|w|\le r_1, |z|\le t} f(w,z)\). This is continuous and
+nondecreasing, \(M(0)=0\), by uniform continuity and projecting the
+larger normal disk radially onto the smaller one. Replace
+\((|z|/r_0)^\alpha\) by \(\psi(|z|)=|z|/r_0+\sqrt{M(|z|)/(c^2\inf N)}\)
+locally. It is continuous strictly increasing and still zero at zero.
+The active region stays inside the bidisk for \(r_0<r_1\); extension by
+the constant south pole works because \(T\) is constant when
+\(|v|\ge1\). The same inequality follows, with no upper-rate assumption
+and no regularity beyond continuity claimed.
+
+\textbf{Sharp example.} With fixed axes take \(f(w,z,s)=|z|^\nu/4\) on
+the unit sphere, \(0<\nu<2\), \(N=1\), \(H=1-f\). The contact is a
+smooth two-sphere. Every charge is realized by a \(C^{0,\alpha}\) plane
+exactly up to and including \(\alpha=\nu/2\). No plane of nonzero charge
+is Lipschitz or smooth for this form. By the smooth local inverse for
+five-point chirp Gram eigenvalues in XXV, the eigenvalues
+\(5+\varepsilon(H,f,0,0,-1)\) are implemented by an actual full-rank
+\emph{continuous} square phase observation in fixed Fourier axes for
+sufficiently small \(\varepsilon>0\). The observation need not be smooth
+here; this does not refute the smooth-input existence result. The
+conclusion concerns optimality at the pointwise threshold (one negative
+direction forces a nonnegative vector in every two-plane).
+
+\textbf{Next.} Develop an analogue for nonorientable or singular
+contacts and for nontrivial varying spectral flags. The localization
+obstruction uses the fixed \(p\)-axis and must not be assumed for those
+models.
+
+\textbf{Audit of the implantation.} The
+\href{https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.12}{explicit
+sphere generator} has its strong-positive coordinate identically zero.
+Its lower plane always lies in \(W\), including the constant value used
+outside the ball. Thus the transition shell requires no estimate on
+\(f\), and an arbitrary continuous positive \(H\) never enters the
+compensation bound. Use a smaller closed disk strictly inside the
+asserted open patch before choosing the scaling radius. For a general
+continuous contact disk, choose tubular coordinates around a compact
+subdisk only; no smoothness of the rest of the zero set is required for
+construction. For necessity the nonzero winding is over a
+two-dimensional patch with interior, so the resulting bound is uniform
+on a smaller open patch, not merely an estimate along one normal fibre.
+Full upper and lower projector checks vary signed multiplicity,
+regularity and phase; the existence argument is the analytic pullback,
+not the numerical samples.
+
+\end{document}

@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.14 — 31 December 2026
+
+- Added a fixed-axis surface contact charge and regularity, establishing minimal smooth contact dimension two in this model. Earlier immutable manuscripts unchanged.
+
 ## v0.1.13 — 31 December 2026
 
 - Added a fixed-axis thin contact obstruction, establishing minimal smooth contact dimension two in this model. Earlier immutable manuscripts unchanged.

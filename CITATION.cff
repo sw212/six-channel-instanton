@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
 message: "Please cite the versioned research draft when referring to the proposed result or its verification code."
 title: "Six channels realize the charge-one instanton"
-version: "0.1.30"
+version: "0.1.31"
 authors:
   - family-names: "Welsh"
     given-names: "Stefan"
@@ -231,6 +231,14 @@ references:
     year: 2026
     version: "0.1.30"
     url: "https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.30"
+  - type: generic
+    title: "The Fourier conditioning contact is not locally compatible with BPST saturation"
+    authors:
+      - family-names: "Welsh"
+        given-names: "Stefan"
+    year: 2027
+    version: "0.1.31"
+    url: "https://github.com/sw212/six-channel-instanton/releases/tag/v0.1.31"
 preferred-citation:
   type: generic
   title: "Six channels realize the charge-one instanton"

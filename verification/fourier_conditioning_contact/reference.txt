@@ -1,0 +1,4 @@
+Exact base singular-vector equations: 5 Fourier columns plus sign column.
+900 direct even/odd Fourier component checks on all 30 physical angle jets.
+120 independent left-null contrasts; 270 direct compressed Gram derivative identities.
+All arithmetic exact in the fifth cyclotomic field; factors of i are tracked separately.

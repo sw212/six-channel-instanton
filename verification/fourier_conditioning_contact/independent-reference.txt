@@ -1,0 +1,4 @@
+105 full real-basis and pair-sum norm identities; sharp defect equality example verified.
+28 curvature pairs on the eight-dimensional cap-preserving tangent space: all in real so(2).
+196 independent mixed-jet curvature identities: only good/bad cross terms contribute to the odd plane.
+Round BPST normalization: three half-quaternion generators have squared Frobenius norm 1/2.

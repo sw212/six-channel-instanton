@@ -1,5 +1,9 @@
 # Revision history
 
+## v0.1.31 — 2 January 2027
+
+- The canonical six-by-six Fourier pointwise equality orbit cannot be a locally optimally conditioned BPST contact: its kernel-coordinate derivative has real rank at most two, and saturation forces real-skew curvature. The explicit local positive directional squared-condition slope is quantified. This does not classify the full equality locus, settle global attainment, or change the prior charge-one existence proof. Earlier immutable manuscripts unchanged.
+
 ## v0.1.30 — 31 December 2026
 
 - The prescribed balanced charge-two family has a critical weak-hemisphere boost: the weak-pole core competes with the old equator, including exact axial crossing and higher-order tilted selection. This is not a global peak transition or higher-charge phase realization. Earlier immutable manuscripts unchanged.
